@@ -2066,6 +2066,12 @@ var INK = (function () {
   var modoLayers = [document.getElementById('modoA'), document.getElementById('modoB')];
   var modoName = document.getElementById('modoName');
   var rowModo = document.getElementById('rowModo');
+  var MODO_HIDDEN = [4];                // lavanda oculta del selector y de la rotación (su CSS se conserva)
+  function modoStep(idx, dir) {         // siguiente/anterior variante visible
+    var n = idx;
+    do { n = (n + dir + MODO_VARIANTS) % MODO_VARIANTS; } while (MODO_HIDDEN.indexOf(n) !== -1);
+    return n;
+  }
 
   function bodyVariant(idx) {           // texto tono a tono de la variante
     document.body.classList.remove('modo-off');
@@ -2098,7 +2104,7 @@ var INK = (function () {
     modoOn = true;
     setRow(rowModo, true);
     if (modoName) modoName.textContent = MODO_NAMES[idx];
-    try { localStorage.setItem('modoVariant', String((idx + 1) % MODO_VARIANTS)); } catch (e) {}
+    try { localStorage.setItem('modoVariant', String(modoStep(idx, 1))); } catch (e) {}
     crossfade(idx, animate);
     if (animate) setTimeout(function () { if (modoOn) bodyVariant(idx); }, 450);
     else bodyVariant(idx);
@@ -2114,6 +2120,7 @@ var INK = (function () {
 
   // carga: variante rotada por recarga, modo activo por defecto [●]
   try { mv = (parseInt(localStorage.getItem('modoVariant') || '0', 10) || 0) % MODO_VARIANTS; } catch (e) {}
+  if (MODO_HIDDEN.indexOf(mv) !== -1) mv = modoStep(mv, 1);
   selectVariant(mv, false);   // instantáneo
 
   rowModo.addEventListener('click', function (e) {
@@ -2122,8 +2129,8 @@ var INK = (function () {
   });
   var modoPrev = document.getElementById('modoPrev');
   var modoNext = document.getElementById('modoNext');
-  if (modoPrev) modoPrev.addEventListener('click', function () { selectVariant((mv - 1 + MODO_VARIANTS) % MODO_VARIANTS, true); });
-  if (modoNext) modoNext.addEventListener('click', function () { selectVariant((mv + 1) % MODO_VARIANTS, true); });
+  if (modoPrev) modoPrev.addEventListener('click', function () { selectVariant(modoStep(mv, -1), true); });
+  if (modoNext) modoNext.addEventListener('click', function () { selectVariant(modoStep(mv, 1), true); });
 
   try { localStorage.removeItem('terminal'); } catch (e) {}
   document.documentElement.classList.remove('terminal');
