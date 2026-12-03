@@ -581,6 +581,11 @@
     .modo.v11 {  /* amapola — rojo pleno #e4032f (muestra de referencia) en todo el alto, sin tope oscuro */
       background: #e4032f;
     }
+    .modo.v12 {  /* verme — gris azulado claro arriba → carbón abajo (muestra "Il verme che divorò"), invertido respecto de japonés */
+      background: linear-gradient(to bottom,
+        #d3dbe8 0%, #a7afbe 25%, #6e7483 47%, #4a4c57 58%,
+        #34343c 70%, #2b2a31 83%, #242329 100%);
+    }
     /* Modo activo: texto claro para leer sobre el gradiente */
     body.modo-on { --text: #ededf0; --muted: #ededf0; }            /* v0·v1·v3: claro sobre oscuro */
     body.modo-on.modo-v2 { --text: #dcd4ee; --muted: #dcd4ee; }    /* violeta muy claro, tono a tono */
@@ -592,6 +597,7 @@
     body.modo-on.modo-v9 { --text: #ecebdf; --muted: #ecebdf; }    /* oliva oscuro → crema claro */
     body.modo-on.modo-v10 { --text: #1f1f1f; --muted: #1f1f1f; }   /* niebla → gris casi negro */
     body.modo-on.modo-v11 { --text: #000000; --muted: #000000; }   /* amapola → negro (rojo pleno de fondo) */
+    body.modo-on.modo-v12 { --text: #1b1c22; --muted: #1b1c22; }   /* verme → carbón oscuro (la mitad superior, donde está el índice, es clara) */
 
     /* acento tono-a-tono por Modo: destaca dentro de cada paleta (ya no celeste fijo) */
     body.modo-on.modo-v0 { --accent: #7e88e6; }   /* japonés · periwinkle (azul del gradiente) */
@@ -606,6 +612,7 @@
     body.modo-on.modo-v9 { --accent: #b8a63f; }   /* oliva · oro */
     body.modo-on.modo-v10 { --accent: #797979; }  /* niebla · gris medio (el de la píldora seleccionada) */
     body.modo-on.modo-v11 { --accent: #ff7a86; }  /* amapola · rosa coral (sube sobre la banda roja y el tope oscuro) */
+    body.modo-on.modo-v12 { --accent: #8ec5d6; }  /* verme · celeste acero (destaca sobre el gris, tono a tono con el azul del original) */
     /* niebla: tonos de píldora propios (paleta de referencia) en vez de derivarlos del texto */
     body.modo-on.modo-v10 { --pill-bg: rgba(31, 31, 31, 0.09); --pill-bg-hover: rgba(31, 31, 31, 0.15); --pill-on-bg: rgba(89, 89, 89, 0.8); --pill-on-fg: #ffffff; }   /* vidrio: sobre #f9f9f9 dan #e3e3e3 / #d8d8d8 / #797979 */
 
@@ -2082,8 +2089,8 @@ var INK = (function () {
   });
 
   // ===== MODO: gradiente + selector ‹ ›; apagado = pantalla negra =====
-  var MODO_VARIANTS = 12, mv = 0, modoOn = true, modoActive = 0;
-  var MODO_NAMES = ['atmósfera', 'grafito', 'violeta', 'pizarra', 'lavanda', 'tierra', 'lima', 'salvia', 'petróleo', 'oliva', 'niebla', 'amapola'];
+  var MODO_VARIANTS = 13, mv = 0, modoOn = true, modoActive = 0;
+  var MODO_NAMES = ['atmósfera', 'grafito', 'violeta', 'pizarra', 'lavanda', 'tierra', 'lima', 'salvia', 'petróleo', 'oliva', 'niebla', 'amapola', 'verme'];
   var modoLayers = [document.getElementById('modoA'), document.getElementById('modoB')];
   var modoName = document.getElementById('modoName');
   var rowModo = document.getElementById('rowModo');
