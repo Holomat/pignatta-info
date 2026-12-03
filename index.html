@@ -1329,7 +1329,7 @@
         <p class="idx-label">proyectos</p>
         <div class="tag-row" data-project="holomate"><span class="checkbox">[<span class="mark"></span>]</span><span class="tag-label">holomate</span></div>
         <div class="tag-row" data-project="motion"><span class="checkbox">[<span class="mark"></span>]</span><span class="tag-label">motion</span></div>
-        <div class="sys-row" id="row909"><span class="checkbox">[<span class="mark"></span>]</span><span class="tag-label">909+303+acid</span></div>
+        <div class="sys-row" id="row909"><span class="checkbox">[<span class="mark"></span>]</span><span class="tag-label">Sonido</span></div>
         <!-- la máquina se despliega debajo de su fila (entrada: Unfold) -->
         <div class="unfold" id="machine">
           <div class="unfold__in">
@@ -1341,7 +1341,6 @@
             </div>
           </div>
         </div>
-        <div class="sys-row" id="rowDrone"><span class="checkbox">[<span class="mark"></span>]</span><span class="tag-label">Drone</span><svg class="drone-scope" id="droneScope" preserveAspectRatio="none" aria-hidden="true" hidden></svg><span class="sys-extra" id="droneExtra"></span></div>
         <div class="sys-row" id="rowMusic"><span class="checkbox">[<span class="mark"></span>]</span><span class="tag-label">Música</span></div>
         <!-- la música se despliega debajo de su fila (misma entrada) -->
         <div class="unfold" id="musicUnfold">
@@ -1362,7 +1361,7 @@
            los créditos del caso (misma entrada que la máquina y la música). JS: SWAP -->
       <div class="idx-swap">
       <div class="unfold unfold--flush is-open" id="infoUnfold"><div class="unfold__in"><div class="unfold__body idx-stack">
-      <div class="idx-group">
+      <div class="idx-group" style="display:none">   <!-- oculto (2026-12-03) -->
         <p class="idx-label">destacado por</p>
         <div class="cv-item"><a class="cv-link" href="https://www.buenosaliens.com/notas.cfm/cod.83068.t.controlador-made-in-montevideo.htm" target="_blank" rel="noopener">2024 Buenos aliens</a></div>
         <div class="cv-item"><a class="cv-link" href="https://magmafutura.com/dispararte" target="_blank" rel="noopener">2024 Dispararte x magma futura</a></div>
@@ -1370,7 +1369,7 @@
         <div class="cv-item"><a class="cv-link" href="#" onclick="alert('FONAM 2019 - Proyecto N° 2-2019-454'); return false;">2019 Fonam</a></div>
       </div>
 
-      <div class="idx-group">
+      <div class="idx-group" style="display:none">   <!-- oculto (2026-12-03) -->
         <p class="idx-label">colaboraciones</p>
         <div class="cv-item"><a class="cv-link" href="https://play.holomate.cc" target="_blank" rel="noopener">Holomate play</a></div>
         <div class="cv-item"><a class="cv-link" href="https://instagram.com/holomate_" target="_blank" rel="noopener">Holomate controlador midi</a></div>
@@ -1983,7 +1982,7 @@ var INK = (function () {
   }
 
   // el renglón prende/apaga el motor de LODE (el drone ahora es el cuarto instrumento de la máquina: ver DRONE)
-  rowDrone.addEventListener('click', function () { if (DRONE.toggle) DRONE.toggle(); });
+  // (el renglón «Drone» del índice se quitó el 2026-12-03: el drone vive en la máquina, tecla MOTR de LODE)
 
   // Lattice: toggle que despliega el diagrama y cicla los 3 estados
   var rowLattice = document.getElementById('rowLattice');
@@ -2387,7 +2386,7 @@ var INK = (function () {
     var root = document.documentElement, mq = window.matchMedia('(max-width: 768px)');
     var EASE = 'cubic-bezier(0.33, 0, 0.67, 1)', ARROW = 240, view = 'menu', closeT = 0;
     var home = gFoot && gFoot.parentNode, homeNext = gFoot && gFoot.nextElementSibling;
-    var groups = [].map.call(document.querySelectorAll('#infoUnfold .idx-group'), function (g) {
+    var groups = [].filter.call(document.querySelectorAll('#infoUnfold .idx-group'), function (g) { return g.style.display !== 'none'; }).map(function (g) {   // los grupos ocultos no entran al menú
       return { title: g.querySelector('.idx-label').textContent, items: [].slice.call(g.querySelectorAll('.cv-item')) };
     });
     function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
@@ -4801,7 +4800,7 @@ var INK = (function () {
     }
     var rowDrone = document.getElementById('rowDrone'), droneExtra = document.getElementById('droneExtra');
     function showState() {
-      setRow(rowDrone, L.on);
+      if (rowDrone) setRow(rowDrone, L.on);
       if (droneExtra) droneExtra.textContent = L.on ? L.names.join(' ') + ' · ' + ROOT + ' Hz' : '';
       if (L.motorKey) L.motorKey.btn.classList.toggle('on', L.on);
       if (L.on) startScope();
