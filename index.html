@@ -486,10 +486,8 @@
     .modo.v10 {  /* niebla — PAREJO, sin degradado (excepción a la rampa): paleta clara de grises */
       background: #f9f9f9;
     }
-    .modo.v11 {  /* amapola — rojo pleno #e4032f (muestra de referencia) desde la banda del 47% hasta el 100% */
-      background: linear-gradient(to bottom,
-        #000000 0%, #1a0306 25%, #e4032f 47%, #e81c3a 58%,
-        #ec2a46 70%, #e81a38 83%, #e4032f 100%);
+    .modo.v11 {  /* amapola — rojo pleno #e4032f (muestra de referencia) en todo el alto, sin tope oscuro */
+      background: #e4032f;
     }
     /* Modo activo: texto claro para leer sobre el gradiente */
     body.modo-on { --text: #ededf0; --muted: #ededf0; }            /* v0·v1·v3: claro sobre oscuro */
