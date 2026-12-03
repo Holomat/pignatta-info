@@ -2093,7 +2093,7 @@ var INK = (function () {
   var modoLayers = [document.getElementById('modoA'), document.getElementById('modoB')];
   var modoName = document.getElementById('modoName');
   var rowModo = document.getElementById('rowModo');
-  var MODO_HIDDEN = [4];                // lavanda oculta del selector y de la rotación (su CSS se conserva)
+  var MODO_HIDDEN = [4, 7];             // lavanda y salvia ocultas del selector y de la rotación (su CSS se conserva)
   function modoStep(idx, dir) {         // siguiente/anterior variante visible
     var n = idx;
     do { n = (n + dir + MODO_VARIANTS) % MODO_VARIANTS; } while (MODO_HIDDEN.indexOf(n) !== -1);
