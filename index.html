@@ -486,8 +486,13 @@
     .modo.v10 {  /* niebla — PAREJO, sin degradado (excepción a la rampa): paleta clara de grises */
       background: #f9f9f9;
     }
+    .modo.v11 {  /* amapola — rojo #e4032f (muestra de referencia) en la banda del 47%, misma rampa de % que japonés */
+      background: linear-gradient(to bottom,
+        #000000 0%, #1a0306 25%, #e4032f 47%, #ea4a5a 58%,
+        #ef8f98 70%, #f6c9cc 83%, #faf1ef 100%);
+    }
     /* Modo activo: texto claro para leer sobre el gradiente */
-    body.modo-on { --text: #ededf0; --muted: #ededf0; }            /* v0·v1·v3: claro sobre oscuro */
+    body.modo-on { --text: #ededf0; --muted: #ededf0; }            /* v0·v1·v3·v11: claro sobre oscuro */
     body.modo-on.modo-v2 { --text: #dcd4ee; --muted: #dcd4ee; }    /* violeta muy claro, tono a tono */
     body.modo-on.modo-v4 { --text: #2f2a3d; --muted: #2f2a3d; }    /* lavanda/rosa claro → texto oscuro */
     body.modo-on.modo-v5 { --text: #f1ebe1; --muted: #f1ebe1; }    /* marrón/negro → crema cálido */
@@ -509,6 +514,7 @@
     body.modo-on.modo-v8 { --accent: #3fa6ad; }   /* petróleo · teal */
     body.modo-on.modo-v9 { --accent: #b8a63f; }   /* oliva · oro */
     body.modo-on.modo-v10 { --accent: #797979; }  /* niebla · gris medio (el de la píldora seleccionada) */
+    body.modo-on.modo-v11 { --accent: #ff7a86; }  /* amapola · rosa coral (sube sobre la banda roja y el tope oscuro) */
     /* niebla: tonos de píldora propios (paleta de referencia) en vez de derivarlos del texto */
     body.modo-on.modo-v10 { --pill-bg: rgba(31, 31, 31, 0.09); --pill-bg-hover: rgba(31, 31, 31, 0.15); --pill-on-bg: rgba(89, 89, 89, 0.8); --pill-on-fg: #ffffff; }   /* vidrio: sobre #f9f9f9 dan #e3e3e3 / #d8d8d8 / #797979 */
 
@@ -2055,8 +2061,8 @@ var INK = (function () {
   });
 
   // ===== MODO: gradiente + selector ‹ ›; apagado = pantalla negra =====
-  var MODO_VARIANTS = 11, mv = 0, modoOn = true, modoActive = 0;
-  var MODO_NAMES = ['atmósfera', 'grafito', 'violeta', 'pizarra', 'lavanda', 'tierra', 'lima', 'salvia', 'petróleo', 'oliva', 'niebla'];
+  var MODO_VARIANTS = 12, mv = 0, modoOn = true, modoActive = 0;
+  var MODO_NAMES = ['atmósfera', 'grafito', 'violeta', 'pizarra', 'lavanda', 'tierra', 'lima', 'salvia', 'petróleo', 'oliva', 'niebla', 'amapola'];
   var modoLayers = [document.getElementById('modoA'), document.getElementById('modoB')];
   var modoName = document.getElementById('modoName');
   var rowModo = document.getElementById('rowModo');
