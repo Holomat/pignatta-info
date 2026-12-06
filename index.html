@@ -1117,69 +1117,57 @@
     }
     @media (max-width: 768px) { html.case .case-cta { --cta: 150px; right: 8px; bottom: 8px; } }
 
-    /* ── MENÚ MOBILE (ref. mapa de educación ambiental, en lenguaje terminal). La página es la obra (intro + proyectos);
-       la info del sitio vive en el menú: una pantalla aparte, sobre el mismo degradado (sin tarjeta ni superficie).
-         · ☰ fijo arriba a la derecha, en negativo; al abrir, sus tres trazos se vuelven ✕.
-         · filas de la misma jerarquía: nombre · [→]. Al tocar, la flecha sale por un borde y vuelve a entrar por el
-           otro (240ms) y recién ahí cambia la pantalla.
-         · la sección abierta: su fila sube a la primera línea, la flecha se vuelve [←] y la lista entra debajo.
-         · al pie, modo y ©. Entradas: renglón por renglón (unfLine). Esc desanda un paso. JS: MENU ── */
-    .menu-btn, .menu-m { display: none; }
+    /* ── MENÚ MOBILE: CÍRCULOS (ref. Studio Cayelle, en el lenguaje de la esquina del caso: lima + mono en diagonal).
+         · botón: círculo lima fijo arriba a la derecha con un +; abierto, el + gira 45° y es ✕.
+         · al abrir, cuatro círculos entran rodando desde la izquierda, desfasados (inicio · proyectos arriba, info ·
+           contacto abajo) y quedan en una grilla de 2×2 al pie. La página sigue a la vista debajo: los círculos son
+           tinta translúcida, con la palabra en mono, en diagonal.
+         · inicio y proyectos llevan a su lugar en la página; info y contacto abren su página (pantalla aparte, sobre el
+           mismo degradado). Al cerrar, los círculos ruedan de vuelta hacia la izquierda. Esc cierra. JS: MENU ── */
+    .menu-btn, .menu-m, .menu-page { display: none; }
     @media (max-width: 768px) {
       .idx-swap { display: none; }                                    /* la info del sitio está en el menú */
       .menu-btn {
-        display: grid; place-items: center; position: fixed; top: calc(var(--edge) - 12px); right: calc(var(--edge) - 12px);
-        z-index: 1003; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer;
-        color: #fff; mix-blend-mode: difference;
+        display: grid; place-items: center; position: fixed; top: calc(var(--edge) - 6px); right: calc(var(--edge) - 6px);
+        z-index: 1004; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: #c9e87e; color: #161616; cursor: pointer;
       }
-      .menu-btn__bars { position: relative; display: block; width: 20px; height: 14px; }
-      .menu-btn__bars i {
-        position: absolute; left: 0; right: 0; height: 2px; background: currentColor;
-        transition: transform 0.42s cubic-bezier(0.33, 0, 0.67, 1), opacity 0.2s cubic-bezier(0.33, 0, 0.67, 1);
+      .menu-btn__plus { position: relative; display: block; width: 22px; height: 22px; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+      .menu-btn__plus i { position: absolute; background: currentColor; }
+      .menu-btn__plus i:nth-child(1) { left: 0; right: 0; top: 50%; height: 1.6px; margin-top: -0.8px; }
+      .menu-btn__plus i:nth-child(2) { top: 0; bottom: 0; left: 50%; width: 1.6px; margin-left: -0.8px; }
+      html.menu-open .menu-btn__plus { transform: rotate(45deg); }
+      .menu-btn:focus-visible { outline: 2px solid #c9e87e; outline-offset: 3px; }
+
+      /* círculos */
+      .menu-m:not([hidden]) { display: block; position: fixed; inset: 0; z-index: 1003; }
+      .mm-dots { --d: calc((100vw - 24px) / 2); position: absolute; left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+        display: grid; grid-template-columns: var(--d) var(--d); gap: 8px; }
+      .mm-dot {
+        position: relative; width: var(--d); height: var(--d); padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+        background: color-mix(in srgb, var(--text) 24%, transparent); color: var(--text);
+        -webkit-backdrop-filter: blur(1.5px); backdrop-filter: blur(1.5px);
+        font-family: var(--mono); font-size: 19px; font-weight: 400; letter-spacing: -0.02em; text-transform: lowercase;
+        will-change: transform;
       }
-      .menu-btn__bars i:nth-child(1) { top: 0; }
-      .menu-btn__bars i:nth-child(2) { top: 6px; }
-      .menu-btn__bars i:nth-child(3) { top: 12px; }
-      html.menu-open .menu-btn__bars i:nth-child(1) { transform: translateY(6px) rotate(45deg); }
-      html.menu-open .menu-btn__bars i:nth-child(2) { opacity: 0; transform: scaleX(0); }
-      html.menu-open .menu-btn__bars i:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+      .mm-dot span { position: absolute; left: 50%; top: 50%; translate: -50% -50%; rotate: -40deg; white-space: nowrap; pointer-events: none; }
+      .mm-dot:focus-visible { outline: 2px solid var(--text); outline-offset: -6px; }
+      @media (hover: hover) { .mm-dot:hover { background: color-mix(in srgb, var(--text) 34%, transparent); } }
 
-      .grid, .site-head { transition: opacity 0.2s cubic-bezier(0.33, 0, 0.67, 1); }
-      html.menu-open .grid, html.menu-open .site-head { opacity: 0; pointer-events: none; }
-      html.menu-open, html.menu-open body { overflow: hidden; }
-
-      .menu-m:not([hidden]) {
+      /* página de info / contacto: pantalla aparte sobre el degradado */
+      html.menu-page .grid, html.menu-page .site-head { opacity: 0; pointer-events: none; }
+      html.menu-page, html.menu-page body { overflow: hidden; }
+      .menu-page:not([hidden]) {
         display: flex; flex-direction: column; position: fixed; inset: 0; z-index: 1002;
         padding: var(--edge) var(--edge) calc(var(--edge) + env(safe-area-inset-bottom, 0px));
         overflow-y: auto; overscroll-behavior: contain;
       }
-      .menu-m > * { transition: opacity 0.22s cubic-bezier(0.55, 0, 0.75, 0.2), transform 0.22s cubic-bezier(0.55, 0, 0.75, 0.2); }
-      html.menu-closing .menu-m > * { opacity: 0; transform: translateY(4px); }   /* salida: se funde y baja apenas */
-      .menu-m__head { display: flex; gap: 6px; }
-      .menu-m__body { margin-top: calc(var(--lh) * 2em); }
-      .menu-m__foot { margin-top: auto; padding-top: calc(var(--lh) * 2em); }
-
-      .mm-row {
-        display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 16px;
-        width: 100%; min-height: 44px; padding: 0; margin: 0; border: 0; background: none; cursor: pointer;
-        font: inherit; color: inherit; letter-spacing: inherit; text-transform: inherit; text-align: left;
-      }
-      .mm-row:focus-visible { outline: 1px dashed currentColor; outline-offset: 2px; }
-      .menu-m__body.is-leaving > :not(.is-going) { opacity: 0; transition: opacity 0.2s cubic-bezier(0.55, 0, 0.75, 0.2); }
-      .mm-key { white-space: nowrap; }
-      .mm-glyph { display: inline-block; width: 1.15em; overflow: hidden; text-align: center; vertical-align: bottom; }
-      .mm-glyph > span { display: inline-block; }
-      .mm-row[data-flecha] .mm-glyph > span { animation: mmAdelante 240ms cubic-bezier(0.5, 0, 0.2, 1); }
-      .mm-row[data-flecha][data-dir="back"] .mm-glyph > span { animation-name: mmAtras; }
-      .mm-list { padding: calc(var(--lh) * 0.5em) 0 0 0; }
-      .mm-list .cv-item { padding: 6px 0; font-size: 20px; line-height: 1.3; }
-      /* las secciones del menú, en grande (ref. mapa): el menú es una pantalla para elegir, no un índice para leer */
-      .mm-row { font-size: clamp(26px, 8vw, 32px); line-height: 1.1; letter-spacing: -0.02em; min-height: 56px; }
-      .mm-key { font-size: 0.8em; }
+      .menu-page__head { display: flex; gap: 6px; }
+      .menu-page__title { margin: calc(var(--lh) * 2em) 0 0; font-size: clamp(26px, 8vw, 32px); line-height: 1.1; letter-spacing: -0.02em; font-weight: inherit; }
+      .menu-page__body { padding-top: calc(var(--lh) * 0.7em); }
+      .menu-page__body .cv-item { padding: 6px 0; font-size: 20px; line-height: 1.3; }
+      .menu-page__body .mm-bio { margin: 0 0 calc(var(--lh) * 1em); font-size: 20px; line-height: 1.3; }
+      .menu-page__foot { margin-top: auto; padding-top: calc(var(--lh) * 2em); }
     }
-    @keyframes mmAdelante { 45% { transform: translateX(170%); } 46% { transform: translateX(-170%); } }
-    @keyframes mmAtras    { 45% { transform: translateX(-170%); } 46% { transform: translateX(170%); } }
-    @media (prefers-reduced-motion: reduce) { .mm-glyph > span { animation: none !important; } }
 
     .case-credits, .case-hero-credits { display: none; }
     .case-credits p, .case-hero-credits p { margin: 0; }
@@ -1304,13 +1292,22 @@
     <div class="case-credits" id="caseCredits" aria-label="Créditos del proyecto"></div>
   </header>
 
-  <!-- menú (mobile, ref. mapa de educación ambiental): ☰ ⇄ ✕ fijo arriba a la derecha; el menú es una pantalla aparte
-       sobre el mismo degradado. La página muestra la obra; la info del sitio vive acá. JS: MENU -->
-  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuMovil" aria-label="abrir el menú"><span class="menu-btn__bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
+  <!-- menú (mobile, ref. Studio Cayelle): círculo lima + ⇄ ✕ arriba a la derecha; cuatro círculos entran rodando
+       desde la izquierda. Info y contacto abren su página aparte. JS: MENU -->
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuMovil" aria-label="abrir el menú"><span class="menu-btn__plus" aria-hidden="true"><i></i><i></i></span></button>
+  <section class="menu-page" id="menuPage" aria-labelledby="menuPageTitle" hidden>
+    <div class="menu-page__head"><span class="brand-mark__star">●</span><span class="keepcase">Federico Pignatta</span></div>
+    <h2 class="menu-page__title" id="menuPageTitle"></h2>
+    <div class="menu-page__body" id="menuBody"></div>
+    <div class="menu-page__foot" id="menuFoot"></div>
+  </section>
   <section class="menu-m" id="menuMovil" role="dialog" aria-modal="true" aria-label="menú" hidden>
-    <div class="menu-m__head"><span class="brand-mark__star">●</span><span class="keepcase">Federico Pignatta</span></div>
-    <div class="menu-m__body" id="menuBody"></div>
-    <div class="menu-m__foot" id="menuFoot"></div>
+    <nav class="mm-dots" id="menuDots" aria-label="secciones">
+      <button class="mm-dot" type="button" data-go="inicio"><span>inicio</span></button>
+      <button class="mm-dot" type="button" data-go="proyectos"><span>proyectos</span></button>
+      <button class="mm-dot" type="button" data-go="info"><span>info</span></button>
+      <button class="mm-dot" type="button" data-go="contacto"><span>contacto</span></button>
+    </nav>
   </section>
 
   <!-- main grid -->
@@ -1434,7 +1431,7 @@ var INK = (function () {
             '.index .music-main, .index .music-transport, .index .case-ch, ' +
             '.index .seq-transport, .index .seq-row, .index .seq-vu, .stage-obj .carousel-meta, ' +
             '.case-reel .reel-nums, .case-reel .reel-nav, .case-reel .reel-caption, .case-reel .reel-text, .case-reel .reel-n, ' +
-            '.menu-m__head, .menu-m .mm-row, .menu-m .cv-item, .menu-m .sys-row, .menu-m .idx-foot';
+            '.menu-page__head, .menu-page__title, .menu-page .cv-item, .menu-page .mm-bio, .menu-page .sys-row, .menu-page .idx-foot, .mm-dot';
   function rgb(s) {
     var m = s && s.match(/^rgba?\(([^)]+)\)/);
     if (m) { var p = m[1].split(/[ ,\/]+/).filter(Boolean).map(Number); return { r: p[0], g: p[1], b: p[2] }; }
@@ -2375,105 +2372,113 @@ var INK = (function () {
     }
   };
 
-  // ===== MENÚ MOBILE (ref. mapa de educación ambiental, en lenguaje terminal): ☰ ⇄ ✕; el menú es una pantalla aparte
-  //       sobre el mismo degradado. Filas nombre · [→]: la flecha sale por un borde y vuelve por el otro (240ms) y recién
-  //       ahí cambia la pantalla; la fila elegida sube a la primera línea, su flecha se vuelve [←] y la lista entra debajo.
-  //       Al pie, modo y © (el grupo real, movido acá en mobile). Esc desanda un paso =====
+  // ===== MENÚ MOBILE: CÍRCULOS (ref. Studio Cayelle). El + lima abre; cuatro círculos entran rodando desde la izquierda,
+  //       desfasados, y quedan en 2×2 al pie: ruedan de verdad (el giro = distancia ÷ radio). Inicio y proyectos llevan a
+  //       su lugar en la página; info y contacto abren su página aparte (el + vuelve a abrir los círculos encima).
+  //       Al cerrar, ruedan de vuelta hacia la izquierda. Modo y © viven al pie de esas páginas. Esc cierra =====
   var MENU = (function () {
-    var btn = document.getElementById('menuBtn'), layer = document.getElementById('menuMovil');
-    var body = document.getElementById('menuBody'), foot = document.getElementById('menuFoot'), gFoot = document.getElementById('g-foot');
-    if (!btn || !layer || !body) return { close: function () {} };
+    var btn = document.getElementById('menuBtn'), layer = document.getElementById('menuMovil'), page = document.getElementById('menuPage');
+    var title = document.getElementById('menuPageTitle'), body = document.getElementById('menuBody'), foot = document.getElementById('menuFoot');
+    var gFoot = document.getElementById('g-foot');
+    if (!btn || !layer || !page) return { close: function () {} };
+    var dots = [].slice.call(layer.querySelectorAll('.mm-dot'));
     var root = document.documentElement, mq = window.matchMedia('(max-width: 768px)');
-    var EASE = 'cubic-bezier(0.33, 0, 0.67, 1)', ARROW = 240, view = 'menu', closeT = 0;
     var home = gFoot && gFoot.parentNode, homeNext = gFoot && gFoot.nextElementSibling;
-    var groups = [].filter.call(document.querySelectorAll('#infoUnfold .idx-group'), function (g) { return g.style.display !== 'none'; }).map(function (g) {   // los grupos ocultos no entran al menú
-      return { title: g.querySelector('.idx-label').textContent, items: [].slice.call(g.querySelectorAll('.cv-item')) };
-    });
-    function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+    var IN = 'cubic-bezier(0.16, 1, 0.3, 1)', OUT = 'cubic-bezier(0.55, 0, 0.75, 0.2)', anims = [], busy = 0;
+    var DELAY = [0, 90, 200, 290];                     // arriba primero, después abajo; izquierda antes que derecha
     function still() { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
-    function key(glyph) {                              // [→] / [←]: la flecha vive recortada entre corchetes
-      var k = el('span', 'mm-key'), g = el('span', 'mm-glyph');
-      g.appendChild(el('span', null, glyph)); k.appendChild(document.createTextNode('['));
-      k.appendChild(g); k.appendChild(document.createTextNode(']')); k.setAttribute('aria-hidden', 'true');
-      return k;
+    function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+    // rodar: desde fuera de la pantalla por la izquierda hasta su lugar; el giro es el de una rueda que avanza esa distancia
+    function rollFrom(d) {
+      var r = d.getBoundingClientRect(), dx = -(r.right + 24), deg = dx / (r.width / 2) * 180 / Math.PI;
+      return 'translateX(' + dx.toFixed(1) + 'px) rotate(' + deg.toFixed(1) + 'deg)';
     }
-    function row(title, glyph, onTap, back) {
-      var r = el('button', 'mm-row'); r.type = 'button';
-      r.appendChild(el('span', 'mm-name', title)); r.appendChild(key(glyph));
-      if (back) { r.dataset.dir = 'back'; r.setAttribute('aria-label', 'volver al menú'); }
-      r.addEventListener('click', function () { go(r, onTap); });
-      return r;
-    }
-    function cascade(lines, base) {                    // renglón por renglón, la entrada de la máquina
-      var k = 0;
-      lines.forEach(function (ln) {
-        if (!ln.offsetParent) return;
-        ln.style.animation = 'none'; ln.offsetHeight;
-        ln.style.animation = 'unfLine 0.6s ' + EASE + ' ' + ((base || 0) + k++ * 0.045).toFixed(3) + 's both';
+    function stop() { anims.forEach(function (a) { a.cancel(); }); anims = []; }
+    function rollIn() {
+      stop();
+      if (still()) { dots.forEach(function (d) { anims.push(d.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, fill: 'backwards' })); }); return; }
+      dots.forEach(function (d, i) {
+        anims.push(d.animate([{ transform: rollFrom(d) }, { transform: 'none' }], { duration: 1000, delay: DELAY[i], easing: IN, fill: 'backwards' }));
       });
     }
-    function showMenu() {
-      body.textContent = ''; view = 'menu';
-      groups.forEach(function (g, i) { body.appendChild(row(g.title, '→', function () { showSub(i); })); });
+    function rollOut(done) {
+      stop();
+      if (still()) { done(); return; }
+      var n = dots.length, last;
+      dots.forEach(function (d, i) {
+        last = d.animate([{ transform: 'none' }, { transform: rollFrom(d) }], { duration: 480, delay: (n - 1 - i) * 50, easing: OUT, fill: 'forwards' });
+        anims.push(last);
+      });
+      last.onfinish = done;
     }
-    function showSub(i) {
-      var g = groups[i]; body.textContent = ''; view = i;
-      body.appendChild(row(g.title, '←', showMenu, true));
-      var list = el('div', 'mm-list');
-      g.items.forEach(function (it) { list.appendChild(it.cloneNode(true)); });
-      body.appendChild(list);
-    }
-    function go(r, next) {                             // flecha primero; la pantalla cambia cuando llega a su lugar
-      if (r.dataset.flecha) return;
-      var title = r.querySelector('.mm-name').textContent, y0 = r.getBoundingClientRect().top;
-      function swap() {
-        delete r.dataset.flecha; body.classList.remove('is-leaving'); r.classList.remove('is-going');
-        next();
-        var same = [].filter.call(body.querySelectorAll('.mm-row'), function (x) { return x.querySelector('.mm-name').textContent === title; })[0];
-        if (same && !still() && same.animate) {        // la fila viaja a su nuevo lugar (sube a la primera línea, o vuelve)
-          var dy = y0 - same.getBoundingClientRect().top;
-          if (Math.abs(dy) > 1) same.animate([{ transform: 'translateY(' + dy + 'px)' }, { transform: 'none' }], { duration: 450, easing: EASE });
-        }
-        cascade([].slice.call(body.querySelectorAll('.mm-row, .cv-item')).filter(function (x) { return x !== same; }), 0.12);
-        var f = body.querySelector('.mm-row'); if (f) f.focus({ preventScroll: true });
-        if (window.INK) window.INK.schedule();
-      }
-      if (still()) { swap(); return; }
-      r.dataset.flecha = 'va'; r.classList.add('is-going'); body.classList.add('is-leaving');
-      setTimeout(swap, ARROW);
+    function setBtn(open) {
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? 'cerrar el menú' : 'abrir el menú');
     }
     function open() {
       if (!mq.matches || root.classList.contains('menu-open')) return;
-      clearTimeout(closeT); root.classList.remove('menu-closing');
-      showMenu(); layer.hidden = false;
-      root.classList.add('menu-open');
-      btn.setAttribute('aria-expanded', 'true'); btn.setAttribute('aria-label', 'cerrar el menú');
-      cascade([].slice.call(layer.querySelectorAll('.mm-row, .sys-row, .idx-foot')), 0.1);
+      clearTimeout(busy); layer.hidden = false;
+      root.classList.add('menu-open'); setBtn(true);
+      rollIn();
       if (window.INK) window.INK.schedule();
     }
-    function close() {
-      if (!root.classList.contains('menu-open') || root.classList.contains('menu-closing')) return;
-      root.classList.add('menu-closing');
-      closeT = setTimeout(function () {
-        root.classList.remove('menu-open', 'menu-closing');
-        layer.hidden = true;
-        btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'abrir el menú');
-        if (window.INK) window.INK.schedule();
-      }, still() ? 0 : 220);
+    function close(then) {
+      if (!root.classList.contains('menu-open')) { if (then) then(); return; }
+      root.classList.remove('menu-open'); setBtn(false);   // el ✕ vuelve a + mientras los círculos se van
+      rollOut(function () { stop(); layer.hidden = true; if (then) then(); });
     }
-    function place() {                                 // modo y © viven en el pie del menú en mobile, en el índice en escritorio
+    // páginas
+    function contactItems() {
+      var g = [].filter.call(document.querySelectorAll('#infoUnfold .idx-group'), function (x) { var l = x.querySelector('.idx-label'); return l && l.textContent.trim() === 'contacto'; })[0];
+      return g ? [].slice.call(g.querySelectorAll('.cv-item')) : [];
+    }
+    function cascade(lines) {
+      if (still()) return;
+      lines.forEach(function (ln, k) { ln.style.animation = 'none'; ln.offsetHeight; ln.style.animation = 'unfLine 0.6s cubic-bezier(0.33, 0, 0.67, 1) ' + (0.05 + k * 0.045).toFixed(3) + 's both'; });
+    }
+    function showPage(which) {
+      body.textContent = ''; title.textContent = which;
+      if (which === 'info') {
+        var tag = document.querySelector('.intro .brand-tag span:last-child');
+        var bio = el('p', 'mm-bio'); if (tag) bio.innerHTML = tag.innerHTML;   // conserva el salto de línea
+        body.appendChild(bio);
+      } else {
+        contactItems().forEach(function (it) { body.appendChild(it.cloneNode(true)); });
+      }
+      page.hidden = false; root.classList.add('menu-page');
+      page.scrollTop = 0;
+      cascade([title].concat([].slice.call(body.children), gFoot ? [].slice.call(gFoot.querySelectorAll('.sys-row, .idx-foot')) : []));
+      if (window.INK) window.INK.schedule();
+    }
+    function hidePage() { if (!page.hidden) { page.hidden = true; root.classList.remove('menu-page'); if (window.INK) window.INK.schedule(); } }
+    function toPage(target) {                          // inicio: arriba, sin caso abierto · proyectos: la lista
+      hidePage();
+      var row = root.classList.contains('case') && document.querySelector('#g-work .tag-row.active');
+      if (row) row.click();
+      var y = 0;
+      if (target === 'proyectos') { var g = document.getElementById('g-work'); if (g) y = Math.max(0, g.getBoundingClientRect().top + window.scrollY - 80); }
+      window.scrollTo({ top: y, behavior: still() ? 'auto' : 'smooth' });
+    }
+    dots.forEach(function (d) {
+      d.addEventListener('click', function () {
+        var go = d.dataset.go;
+        if (go === 'info' || go === 'contacto') { showPage(go); close(); }
+        else close(function () { toPage(go); });
+      });
+    });
+    function place() {                                 // modo y © al pie de las páginas en mobile, en el índice en escritorio
       if (!gFoot) return;
       if (mq.matches) { if (gFoot.parentNode !== foot) foot.appendChild(gFoot); }
       else if (gFoot.parentNode !== home) { home.insertBefore(gFoot, homeNext); }
     }
     btn.addEventListener('click', function () { if (root.classList.contains('menu-open')) close(); else open(); });
     document.addEventListener('keydown', function (e) {
-      if (e.key !== 'Escape' || !root.classList.contains('menu-open')) return;
-      if (view === 'menu') close(); else { var h = body.querySelector('.mm-row'); if (h) h.click(); }
+      if (e.key !== 'Escape') return;
+      if (root.classList.contains('menu-open')) close(); else hidePage();
     });
-    mq.addEventListener('change', function () { if (!mq.matches) { clearTimeout(closeT); root.classList.remove('menu-open', 'menu-closing'); layer.hidden = true; } place(); });
+    mq.addEventListener('change', function () { if (!mq.matches) { stop(); root.classList.remove('menu-open'); layer.hidden = true; hidePage(); setBtn(false); } place(); });
     place();
-    return { close: close };
+    return { close: function () { close(); hidePage(); } };
   })();
 
   // ===== INFO ⇄ CRÉDITOS (escritorio): con un caso abierto, la info del sitio (destacado, colaboraciones, contacto, ©) se
