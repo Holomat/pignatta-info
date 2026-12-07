@@ -1215,10 +1215,10 @@
     #indexLinks .cv-link { display: block; color: var(--text); }
     #indexLinks { margin-top: calc(var(--lh) * 1em); }   /* un renglón más de aire entre la bajada y «proyectos» */
     #index, .menu-btn, .menu-m, section.menu-page { display: none !important; }
-    /* BARRA SUPERIOR (escritorio): grilla de 5 columnas. Columna 1 = identidad (nombre · bajada · correo, con el sobre
-       en el lugar del ●); columnas 2–5 = los cuatro proyectos, en el mismo renglón que el nombre. */
+    /* BARRA SUPERIOR (escritorio): una sola lista en un renglón. Columna 1 = nombre (con la bajada debajo);
+       columnas 2–5 = los cuatro proyectos; columna 6 = correo. */
     @media (min-width: 769px) {
-      .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: auto;
+      .grid { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: auto;
               column-gap: 24px; row-gap: 0; height: auto; align-content: start; }
       .intro, #indexLinks, #indexLinks .idx-group { display: contents; }
       .brand-name { grid-column: 1; grid-row: 1; }
@@ -1229,7 +1229,7 @@
       #indexLinks .idx-group:first-child .cv-item:nth-of-type(2) { grid-column: 3; }
       #indexLinks .idx-group:first-child .cv-item:nth-of-type(3) { grid-column: 4; }
       #indexLinks .idx-group:first-child .cv-item:nth-of-type(4) { grid-column: 5; }
-      #indexLinks .idx-group + .idx-group .cv-item { grid-column: 1; grid-row: 3; margin-top: calc(var(--lh) * 1em); }
+      #indexLinks .idx-group + .idx-group .cv-item { grid-column: 6; grid-row: 1; }
     }
 
     .case-credits, .case-hero-credits { display: none; }
