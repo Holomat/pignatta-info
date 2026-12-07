@@ -5130,15 +5130,17 @@ var INK = (function () {
       for (var i = 0; i < VU_ROWS; i++) segs[i].classList.toggle('lit', i >= VU_ROWS - n);
     }
 
-    // CD girando: un círculo con el brillo en medialunas a 45° (arcos concéntricos), el agujero y el aro central
+    // CD girando: un círculo con el brillo en dos medialunas enfrentadas a 45° (arcos concéntricos), el agujero y el aro central
     function cdSVG() {
       var s = '<circle class="tape-ring" cx="' + LX + '" cy="' + CY + '" r="' + R + '"/>';
       s += '<circle class="tape-ring" cx="' + LX + '" cy="' + CY + '" r="' + (R * 0.3).toFixed(1) + '"/>';
       s += '<g class="reel-l">';
-      [0.5, 0.62, 0.74, 0.86].forEach(function (k) {   // medialunas centradas a -45° (arriba a la derecha), ±32°
-        var r = R * k, a0 = (-45 - 32) * Math.PI / 180, a1 = (-45 + 32) * Math.PI / 180;
-        s += '<path class="tape-ring" d="M' + (LX + Math.cos(a0) * r).toFixed(1) + ' ' + (CY + Math.sin(a0) * r).toFixed(1) +
-             ' A' + r.toFixed(1) + ' ' + r.toFixed(1) + ' 0 0 1 ' + (LX + Math.cos(a1) * r).toFixed(1) + ' ' + (CY + Math.sin(a1) * r).toFixed(1) + '"/>';
+      [-45, 135].forEach(function (c) {   // dos medialunas enfrentadas, a 45° (arriba-derecha y abajo-izquierda)
+        [0.5, 0.62, 0.74, 0.86].forEach(function (k) {
+          var r = R * k, a0 = (c - 32) * Math.PI / 180, a1 = (c + 32) * Math.PI / 180;
+          s += '<path class="tape-ring" d="M' + (LX + Math.cos(a0) * r).toFixed(1) + ' ' + (CY + Math.sin(a0) * r).toFixed(1) +
+               ' A' + r.toFixed(1) + ' ' + r.toFixed(1) + ' 0 0 1 ' + (LX + Math.cos(a1) * r).toFixed(1) + ' ' + (CY + Math.sin(a1) * r).toFixed(1) + '"/>';
+        });
       });
       s += '</g>';
       s += '<circle class="tape-dot" cx="' + LX + '" cy="' + CY + '" r="3"/>';
