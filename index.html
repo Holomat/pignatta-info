@@ -1230,7 +1230,23 @@
     #indexLinks a, #indexLinks a:hover, #indexLinks a:focus-visible { text-decoration: none; }   /* sin subrayado: el hover es la trama */
     #indexLinks .cv-link { display: block; color: var(--text); }
     #indexLinks { margin-top: calc(var(--lh) * 1em); }   /* un renglón más de aire entre la bajada y «proyectos» */
-    #index, .menu-btn, .menu-m, section.menu-page { display: none !important; }
+    #index { display: none !important; }
+    @media (min-width: 769px) { .menu-btn, .menu-m, section.menu-page { display: none !important; } }
+    /* MOBILE: en el inicio solo el nombre y la bajada; las secciones se abren desde los cuatro círculos con los íconos
+       (carpeta, cintas, sobre, fondo). Cada página muestra su grupo de la barra de escritorio (se mueve, no se copia). */
+    @media (max-width: 768px) {
+      #indexLinks { display: none; }
+      .mm-dot .mm-ico { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 46%; height: auto; overflow: visible; pointer-events: none; }
+      .mm-dot .mm-ico .tape-ring { stroke-width: 1.4; }
+      .mm-dot .mm-ico--sq { width: 34%; }
+      .mm-dot .mm-fill { fill: var(--text); }
+      .menu-page__body #idxProj, .menu-page__body #idxContact { font-size: 20px; line-height: 1.3; }
+      .menu-page__body #idxMusic { font-size: 16px; }
+      .menu-page__body #idxMusic .cv-item { font-size: inherit; line-height: 1.45; padding: 0; }   /* cintas + vúmetro + lista entran en el ancho del teléfono */
+      .menu-page__body #rowModo { display: none; }      /* el fondo tiene su propio círculo */
+      .menu-page__body .proj-folder, .menu-page__body .mail-env { display: none; }   /* el ícono ya fue el círculo */
+      .menu-page__body .contact-list .cv-item { padding: 6px 0; }
+    }
     /* BARRA SUPERIOR (escritorio): columnas como en teenage engineering: título arriba, sublista debajo.
        Columna 1 = nombre + bajada; 2 = libre; 3 = proyectos; 4 = música (cintas, vúmetro, lista al costado; play y timecode debajo); 5 = contacto. */
     /* reproductor (todas las anchuras): cintas + vúmetro, lista al costado; play y timecode debajo */
@@ -1392,10 +1408,10 @@
   </section>
   <section class="menu-m" id="menuMovil" role="dialog" aria-modal="true" aria-label="menú" hidden>
     <nav class="mm-dots" id="menuDots" aria-label="secciones">
-      <button class="mm-dot" type="button" data-go="inicio"><span>inicio</span></button>
-      <button class="mm-dot" type="button" data-go="proyectos"><span>proyectos</span></button>
-      <button class="mm-dot" type="button" data-go="info"><span>info</span></button>
-      <button class="mm-dot" type="button" data-go="contacto"><span>contacto</span></button>
+      <button class="mm-dot" type="button" data-go="proyectos" aria-label="proyectos"><svg class="mm-ico" viewBox="0 0 66 58" aria-hidden="true"><path class="tape-ring" d="M1 11 Q1 6 6 6 H22 Q25 6 27 8.5 L29 11 H60 Q65 11 65 16 V47 Q65 52 60 52 H6 Q1 52 1 47 Z"/><line class="tape-ring" x1="1" y1="18" x2="65" y2="18"/></svg></button>
+      <button class="mm-dot" type="button" data-go="musica" aria-label="música"><svg class="mm-ico" viewBox="0 0 114 58" aria-hidden="true"><circle class="tape-ring" cx="28" cy="28" r="27"/><circle class="tape-ring" cx="86" cy="28" r="27"/><circle class="tape-ring" cx="28" cy="28" r="6"/><circle class="tape-ring" cx="86" cy="28" r="6"/><line class="tape-ring" x1="28" y1="55" x2="86" y2="55"/></svg></button>
+      <button class="mm-dot" type="button" data-go="contacto" aria-label="contacto"><svg class="mm-ico" viewBox="0 0 66 58" aria-hidden="true"><rect class="tape-ring" x="1" y="6" width="64" height="46" rx="3"/><path class="tape-ring" d="M1 8 L33 31 L65 8"/></svg></button>
+      <button class="mm-dot" type="button" data-go="fondo" aria-label="fondo: atmósfera o claro/oscuro"><svg class="mm-ico mm-ico--sq" viewBox="0 0 58 58" aria-hidden="true"><circle class="tape-ring" cx="29" cy="29" r="27"/><path class="mm-fill" d="M29 2 A27 27 0 0 1 29 56 Z"/></svg></button>
     </nav>
   </section>
 
@@ -2566,34 +2582,29 @@ var INK = (function () {
       if (still()) return;
       lines.forEach(function (ln, k) { ln.style.animation = 'none'; ln.offsetHeight; ln.style.animation = 'unfLine 0.6s cubic-bezier(0.33, 0, 0.67, 1) ' + (0.05 + k * 0.045).toFixed(3) + 's both'; });
     }
+    // cada página muestra el grupo de la barra de escritorio: se mueve al cuerpo de la página y vuelve al cerrarla
+    var GROUP = { proyectos: 'idxProj', musica: 'idxMusic', contacto: 'idxContact' };
+    var TITLE = { proyectos: 'proyectos', musica: 'música', contacto: 'contacto' };
+    var moved = null;
+    function restore() { if (moved) { moved.home.insertBefore(moved.el, moved.next); moved = null; } }
     function showPage(which) {
-      body.textContent = ''; title.textContent = which;
-      if (which === 'info') {
-        var tag = document.querySelector('.intro .brand-tag span:last-child');
-        var bio = el('p', 'mm-bio'); if (tag) bio.innerHTML = tag.innerHTML;   // conserva el salto de línea
-        body.appendChild(bio);
-      } else {
-        contactItems().forEach(function (it) { body.appendChild(it.cloneNode(true)); });
-      }
+      restore(); body.textContent = ''; title.textContent = TITLE[which] || which;
+      var g = document.getElementById(GROUP[which]);
+      if (g) { moved = { el: g, home: g.parentNode, next: g.nextSibling }; body.appendChild(g); }
       page.hidden = false; root.classList.add('menu-page');
       page.scrollTop = 0;
-      cascade([title].concat([].slice.call(body.children), gFoot ? [].slice.call(gFoot.querySelectorAll('.sys-row, .idx-foot')) : []));
+      cascade([title].concat(g ? [].slice.call(g.querySelectorAll('.cv-item, .sys-row, .music-main, .music-transport')) : []));
       if (window.INK) window.INK.schedule();
     }
-    function hidePage() { if (!page.hidden) { page.hidden = true; root.classList.remove('menu-page'); if (window.INK) window.INK.schedule(); } }
-    function toPage(target) {                          // inicio: arriba, sin caso abierto · proyectos: la lista
-      hidePage();
-      var row = root.classList.contains('case') && document.querySelector('#g-work .tag-row.active');
-      if (row) row.click();
-      var y = 0;
-      if (target === 'proyectos' && mq.matches) { var g = document.getElementById('g-work'); if (g) y = Math.max(0, g.getBoundingClientRect().top + window.scrollY - 80); }
-      window.scrollTo({ top: y, behavior: still() ? 'auto' : 'smooth' });
-    }
+    function hidePage() { if (!page.hidden) { page.hidden = true; root.classList.remove('menu-page'); restore(); if (window.INK) window.INK.schedule(); } }
     dots.forEach(function (d) {
       d.addEventListener('click', function () {
         var go = d.dataset.go;
-        if (go === 'info' || go === 'contacto') { showPage(go); close(); }
-        else close(function () { toPage(go); });
+        if (go === 'fondo') {                          // prende/apaga la atmósfera (de día claro, de noche negro)
+          var rm = document.querySelector('#rowModo .tag-label'); if (rm) rm.click();
+          close(); return;
+        }
+        showPage(go); close();
       });
     });
     function place() {                                 // modo y © al pie de las páginas en mobile, en el índice en escritorio
