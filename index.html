@@ -1230,7 +1230,7 @@
       #idxMusic .tape-svg { flex: none; width: 128px; }
       #idxMusic .music-list { grid-column: 2; grid-row: 1; margin-top: 0; }
       #idxMusic .music-transport { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; }
-      #idxMusic .music-transport .seq-btn { flex: none; padding: 4px 14px; }
+      #idxMusic .music-transport .seq-btn { flex: none; padding: 6px 0; border: 0; background: none; display: block; line-height: 0; }
       #idxMusic .seq-vu { display: none; }
       #idxContact { grid-column: 5; }
     }
@@ -5114,7 +5114,7 @@ var INK = (function () {
     var playing = false, built = false, volume = 0.8;
     var raf = null, angle = 0, lastTs = 0, elapsed = 0;
     var reelL, reelR, timeEl, playBtn;
-    var LX = 38, RX = 90, CY = 42, R = 24;   // carretes
+    var LX = 38, RX = 90, CY = 36, R = 24;   // carretes
     var VU_ROWS = 22, vuBars = [], vuLvl = [0, 0];
 
     function buildVU(parent) {
@@ -5132,7 +5132,7 @@ var INK = (function () {
       for (var i = 0; i < VU_ROWS; i++) segs[i].classList.toggle('lit', i >= VU_ROWS - n);
     }
 
-    // reproductor de cintas, minimalista: cuerpo apaisado con dos carretes que giran, la cinta debajo y el timecode.
+    // reproductor de cintas, minimalista: dos carretes sin cuerpo que giran, la cinta debajo y el timecode.
     // El único botón real, «play», va debajo a la izquierda (HTML).
     function reelSVG(cx, cls) {
       var s = '<g class="' + cls + '">';
@@ -5147,18 +5147,23 @@ var INK = (function () {
       return s;
     }
     function cdSVG() {
-      var s = '<rect class="tape-ring" x="4" y="8" width="120" height="88" rx="4"/>';
-      s += reelSVG(LX, 'reel-l') + reelSVG(RX, 'reel-r');
+      var s = reelSVG(LX, 'reel-l') + reelSVG(RX, 'reel-r');
       s += '<line class="tape-ring" x1="' + LX + '" y1="' + (CY + R) + '" x2="' + RX + '" y2="' + (CY + R) + '"/>';   // cinta
       return s;
     }
 
+    function setPlayIcon(on) {   // triángulo lleno (play) / cuadrado lleno (stop), sin trazo
+      if (!playBtn) return;
+      playBtn.setAttribute('aria-label', on ? 'parar' : 'reproducir');
+      playBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">' +
+        (on ? '<rect x="3" y="3" width="10" height="10" fill="currentColor"/>' : '<path d="M3 1.5 L14 8 L3 14.5 Z" fill="currentColor"/>') + '</svg>';
+    }
     function mkBtn(label, fn) { var b = document.createElement('button'); b.className = 'seq-btn'; b.textContent = label; b.addEventListener('click', fn); return b; }
     function build() {
-      var W = 160, H = 112;
+      var W = 128, H = 96;
       var s = '<svg class="tape-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet">';
       s += cdSVG();
-      s += '<text class="tape-time" x="64" y="88" text-anchor="middle" style="font-size:9px">00:00</text>';
+      s += '<text class="tape-time" x="64" y="90" text-anchor="middle" style="font-size:9px">00:00</text>';
       s += '</svg>';
       var holder = document.createElement('div'); holder.innerHTML = s;
       var main = document.createElement('div'); main.className = 'music-main';
@@ -5168,8 +5173,9 @@ var INK = (function () {
       timeEl = panel.querySelector('.tape-time');
 
       var tr = document.createElement('div'); tr.className = 'music-transport';
-      playBtn = mkBtn('play', function () { playing ? stop() : play(); });
-      tr.appendChild(playBtn);   // un solo botón: play / stop
+      playBtn = mkBtn('', function () { playing ? stop() : play(); });
+      playBtn.classList.add('music-play'); setPlayIcon(false);
+      tr.appendChild(playBtn);   // un solo botón: ▶ / ■, lleno y sin trazo
       panel.appendChild(tr);
 
       var list = document.createElement('div'); list.className = 'cv-section music-list';
@@ -5198,12 +5204,12 @@ var INK = (function () {
     function play() {
       if (SEQ909.on && SEQ909.stop) SEQ909.stop();   // exclusión: si suena 909+303, lo para
       playing = true; MUSIC.playing = true; lastTs = 0;
-      if (playBtn) playBtn.textContent = 'stop'; raf = requestAnimationFrame(frame);
+      setPlayIcon(true); raf = requestAnimationFrame(frame);
     }
     function stop() {
       playing = false; MUSIC.playing = false;
       if (raf) cancelAnimationFrame(raf); raf = null;
-      if (playBtn) playBtn.textContent = 'play'; vuLvl = [0, 0]; paintVU(0, 0); paintVU(1, 0);
+      setPlayIcon(false); vuLvl = [0, 0]; paintVU(0, 0); paintVU(1, 0);
     }
     MUSIC.stop = stop;   // expuesto para la exclusión con 909+303
     function setVol(d) { volume = Math.max(0, Math.min(1, volume + d * 0.1)); }   // listo para enchufar audio
