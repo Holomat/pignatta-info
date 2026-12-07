@@ -1225,16 +1225,17 @@
       #indexLinks .idx-group { grid-row: 1; }
       #indexLinks .idx-group:nth-child(1) { grid-column: 2; }
       #idxMusic   { grid-column: 3; }
-      #idxMusic .music:not([hidden]) { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; align-items: start; }
+      #idxMusic .music:not([hidden]) { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; align-items: start; }
       #idxMusic .music-main { grid-column: 1; grid-row: 1; margin: 0; }
-      #idxMusic .tape-svg { flex: none; width: 132px; overflow: visible; }
-      #idxMusic .music-list { grid-column: 2; grid-row: 1; margin-top: 0; }
-      #idxMusic .music-transport { grid-column: 1; grid-row: 2; width: 132px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin-top: 0; }
+      #idxMusic .tape-svg { flex: none; width: 110px; overflow: visible; }
+      #idxMusic .music-list { grid-column: 2; grid-row: 1; margin-top: 0; white-space: nowrap; }
+      #idxMusic .music-transport { grid-column: 1; grid-row: 2; width: 110px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin-top: 0; }
       #idxMusic .music-transport .music-play { justify-self: start; grid-column: 1; }
       #idxMusic .music-time { grid-column: 2; }
       #idxMusic .music-time { color: var(--text); }
       #idxMusic .music-transport .seq-btn { flex: none; padding: 2px 0; margin-left: -3px; border: 0; background: none; display: block; line-height: 0; }
-      #idxMusic .seq-vu { display: none; }
+      #idxMusic .seq-vu { gap: 3px; margin-left: 6px; }
+      #idxMusic .vu-bar { grid-template-rows: repeat(12, 1fr); width: 6px; }
       #idxContact { grid-column: 5; }
     }
 
@@ -5117,7 +5118,7 @@ var INK = (function () {
     var raf = null, angle = 0, lastTs = 0, elapsed = 0;
     var reelL, reelR, timeEl, playBtn;
     var LX = 28, RX = 86, CY = 28, R = 28;   // carretes
-    var VU_ROWS = 22, vuBars = [], vuLvl = [0, 0];
+    var VU_ROWS = 12, vuBars = [], vuLvl = [0, 0];
 
     function buildVU(parent) {
       var vu = document.createElement('div'); vu.className = 'seq-vu'; vuBars = [];
