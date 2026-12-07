@@ -351,7 +351,8 @@
     .contact-list { flex: 1; min-width: 0; white-space: nowrap; }
     .mail-env { cursor: pointer; }
     .proj-folder { cursor: default; }
-    #idxProj .sys-row { grid-template-columns: auto auto auto; column-gap: 8px; justify-content: start; cursor: pointer; }   /* [●] fondo ‹ nombre › bajo los proyectos */
+    #idxProj .sys-row { grid-template-columns: auto auto auto; column-gap: 8px; justify-content: start; cursor: pointer; }   /* [●] fondo bajo los proyectos */
+    #rowModo .modo-sel { display: none; }   /* sin flechas ni nombre: el punto solo prende/apaga la atmósfera */
     /* carpeta: cerrada y plana en reposo; abierta en perspectiva al pasar el cursor por un proyecto */
     .proj-folder .fold-open { display: none; }
     #idxProj:has(.cv-item:hover) .proj-folder .fold-open { display: inline; }      /* sobre un proyecto: abierta, en perspectiva */
