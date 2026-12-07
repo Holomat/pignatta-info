@@ -78,6 +78,7 @@
     /* cabecera: ancla fija de 0px (el caso la usa como referencia) */
     .site-head { position: fixed; top: 0; left: 0; right: 0; height: 0; z-index: 1001; pointer-events: none; }
     .brand-name, .brand-tag { display: flex; gap: 6px; }
+    .brand-mail { margin-top: calc(var(--lh) * 1em); }   /* un renglón en blanco entre la bajada y el correo */
     .brand-tag .brand-mark__star { visibility: hidden; flex: none; }   /* espaciador: la bajada alinea con «Federico Pignatta» */
     .index { display: flex; flex-direction: column; gap: calc(var(--lh) * 1em); }   /* un renglón en blanco entre grupos */
     .idx-group { display: flex; flex-direction: column; }
@@ -1361,6 +1362,7 @@
     <div class="intro">
       <div class="brand-name"><span class="brand-mark__star">●</span><span class="keepcase">Federico Pignatta</span></div>
       <div class="brand-tag"><span class="brand-mark__star" aria-hidden="true">●</span><span>Hago música, diseño y construyo cosas.<br>montevideo, uy</span></div>
+      <div class="brand-tag brand-mail"><span class="brand-mark__star" aria-hidden="true">●</span><span class="cv-line"><a href="mailto:hola@pignatta.info"><span class="mail-ico">✉&#xFE0E;</span> hola@pignatta.info</a></span></div>
     </div>
 
     <!-- ÍNDICE: una sola lista de proyectos, fija a la izquierda, sin secciones.
