@@ -78,7 +78,6 @@
     /* cabecera: ancla fija de 0px (el caso la usa como referencia) */
     .site-head { position: fixed; top: 0; left: 0; right: 0; height: 0; z-index: 1001; pointer-events: none; }
     .brand-name, .brand-tag { display: flex; gap: 6px; }
-    .brand-mail { margin-top: calc(var(--lh) * 1em); }   /* un renglón en blanco entre la bajada y el correo */
     .brand-tag .brand-mark__star { visibility: hidden; flex: none; }   /* espaciador: la bajada alinea con «Federico Pignatta» */
     .index { display: flex; flex-direction: column; gap: calc(var(--lh) * 1em); }   /* un renglón en blanco entre grupos */
     .idx-group { display: flex; flex-direction: column; }
@@ -1362,8 +1361,20 @@
     <div class="intro">
       <div class="brand-name"><span class="brand-mark__star">●</span><span class="keepcase">Federico Pignatta</span></div>
       <div class="brand-tag"><span class="brand-mark__star" aria-hidden="true">●</span><span>Hago música, diseño y construyo cosas.<br>montevideo, uy</span></div>
-      <div class="brand-tag brand-mail"><span class="brand-mark__star" aria-hidden="true">●</span><span class="cv-line"><a href="mailto:hola@pignatta.info"><span class="mail-ico">✉&#xFE0E;</span> hola@pignatta.info</a></span></div>
     </div>
+
+    <!-- LISTA VISIBLE (provisorio): enlaces externos con el mismo lenguaje de renglón [ ] del índice -->
+    <nav class="index" id="indexLinks" aria-label="enlaces">
+      <div class="idx-group">
+        <div class="cv-head"><span class="mail-ico">✉&#xFE0E;</span> Si algo de lo que viste acá te resultó interesante, escribime.</div>
+        <div class="cv-item"><a class="cv-link" href="mailto:hola@pignatta.info" id="mailCopy" data-mail="hola@pignatta.info">→ <span class="mail-txt">hola@pignatta.info</span></a></div>
+      </div>
+      <div class="idx-group">
+        <div class="cv-head">→ Proyectos colaborativos de autoría</div>
+        <div class="cv-item"><a class="cv-link" href="https://play.holomate.cc" target="_blank" rel="noopener">Holomate play</a></div>
+        <div class="cv-item"><a class="cv-link" href="https://saberesterritoriales.edu.uy" target="_blank" rel="noopener">Saberes territoriales</a></div>
+      </div>
+    </nav>
 
     <!-- ÍNDICE: una sola lista de proyectos, fija a la izquierda, sin secciones.
          Grupos separados por un renglón en blanco, sin títulos ni cajas -->
@@ -5276,6 +5287,25 @@ var INK = (function () {
     // item "reloj": toggle manual
     if (rowPuntos) rowPuntos.addEventListener('click', function () { active ? stop() : start(); });
     if (FIJO) start();
+  })();
+
+  // correo de la intro: tocar COPIA la dirección al portapapeles (no abre el programa de correo) y avisa «copiado»
+  (function () {
+    var a = document.getElementById('mailCopy'); if (!a) return;
+    var txt = a.querySelector('.mail-txt'), mail = a.getAttribute('data-mail'), t = 0;
+    function copy(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
+      return new Promise(function (ok, no) {
+        var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy') ? ok() : no(); } catch (e) { no(e); } ta.remove();
+      });
+    }
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      copy(mail).then(function () { txt.textContent = 'copiado'; }, function () { txt.textContent = mail; });
+      clearTimeout(t); t = setTimeout(function () { txt.textContent = mail; }, 1600);
+    });
   })();
 
   // intro: renglones medidos (cada uno toma la trama al hover); se re-miden al cambiar el ancho
