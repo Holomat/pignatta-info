@@ -5202,7 +5202,8 @@ var INK = (function () {
     var STAGGER = 350;              // aparecen de a uno
     var REDUCE = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var rowPuntos = document.getElementById('rowPuntos');
-    var FIJO = true;                // PROVISORIO: el reloj queda siempre a la vista (ni clic ni Esc lo quitan)
+    var FIJO = false;               // PROVISORIO: reloj oculto (con true queda siempre a la vista, ni clic ni Esc lo quitan)
+    var OCULTO = true;              // PROVISORIO: sin reloj, tampoco por inactividad
     var layer = null, circles = [], lastActivity = Date.now(), removed = 0, active = false;
 
     // un solo reloj de alto completo: toca el borde de arriba, el de abajo y el derecho (diámetro = alto de pantalla).
@@ -5269,7 +5270,7 @@ var INK = (function () {
     ['pointerdown', 'pointermove', 'keydown', 'wheel', 'scroll', 'touchstart'].forEach(function (ev) {
       window.addEventListener(ev, markActivity, { passive: true });
     });
-    setInterval(function () { if (!active && !REDUCE && Date.now() - lastActivity >= IDLE_MS) start(); }, 15000);
+    setInterval(function () { if (!OCULTO && !active && !REDUCE && Date.now() - lastActivity >= IDLE_MS) start(); }, 15000);
     // item "reloj": toggle manual
     if (rowPuntos) rowPuntos.addEventListener('click', function () { active ? stop() : start(); });
     if (FIJO) start();
