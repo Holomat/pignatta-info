@@ -5132,8 +5132,8 @@ var INK = (function () {
       for (var i = 0; i < VU_ROWS; i++) segs[i].classList.toggle('lit', i >= VU_ROWS - n);
     }
 
-    // reproductor portátil (ref.: Braun TP 1), vista zenital: cuerpo apaisado con el parlante de puntos (la trama del sitio),
-    // el logo, un deslizador y la ventana de escala; el disco, transparente, apoyado a la derecha y sobresaliendo del
+    // reproductor portátil (ref.: Braun TP 1), vista zenital: cuerpo apaisado con el parlante de puntos (la trama del sitio);
+    // el disco, transparente, apoyado a la derecha y sobresaliendo del
     // cuerpo. Gira (dos medialunas a 45°) y lleva el timecode en la etiqueta. El único botón real, «play», va debajo
     // a la izquierda (HTML).
     function cdSVG() {
@@ -5142,22 +5142,17 @@ var INK = (function () {
         var dx = x * 5.2, dy = y * 5.2; if (dx * dx + dy * dy > 17.5 * 17.5) continue;
         s += '<circle class="tape-dot" cx="' + (36 + dx).toFixed(1) + '" cy="' + (34 + dy).toFixed(1) + '" r="1"/>';
       }
-      s += '<rect class="tape-ring" x="64" y="14" width="11" height="6"/><line class="tape-ring" x1="69.5" y1="14" x2="69.5" y2="20"/>';   // logo
-      s += '<line class="tape-ring" x1="20" y1="62" x2="20" y2="86"/><rect class="tape-ring" x="17" y="66" width="6" height="4"/>';   // deslizador
-      s += '<rect class="tape-ring" x="30" y="68" width="30" height="18"/><line class="tape-ring" x1="30" y1="86" x2="60" y2="68"/>';   // ventana de escala
       s += '<g class="reel-l">';
       s += '<circle class="tape-ring" cx="' + LX + '" cy="' + CY + '" r="' + R + '"/>';
       [-45, 135].forEach(function (c) {   // dos medialunas enfrentadas, a 45°
-        [0.62, 0.72, 0.82, 0.92].forEach(function (k) {
+        [0.7, 0.84].forEach(function (k) {
           var r = R * k, a0 = (c - 30) * Math.PI / 180, a1 = (c + 30) * Math.PI / 180;
           s += '<path class="tape-ring" d="M' + (LX + Math.cos(a0) * r).toFixed(1) + ' ' + (CY + Math.sin(a0) * r).toFixed(1) +
                ' A' + r.toFixed(1) + ' ' + r.toFixed(1) + ' 0 0 1 ' + (LX + Math.cos(a1) * r).toFixed(1) + ' ' + (CY + Math.sin(a1) * r).toFixed(1) + '"/>';
         });
       });
-      s += '<circle class="tape-dot" cx="' + LX + '" cy="' + (CY - R + 3.5) + '" r="1.5"/>';   // marca de giro en el borde
       s += '</g>';
-      s += '<circle class="tape-ring" cx="' + LX + '" cy="' + CY + '" r="21"/>';
-      s += '<circle class="tape-ring" cx="' + LX + '" cy="' + CY + '" r="17"/>';
+      s += '<circle class="tape-ring" cx="' + LX + '" cy="' + CY + '" r="19"/>';
       return s;
     }
 
