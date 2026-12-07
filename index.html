@@ -1227,7 +1227,7 @@
       #idxMusic   { grid-column: 3; }
       #idxMusic .music:not([hidden]) { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; align-items: start; }
       #idxMusic .music-main { grid-column: 1; grid-row: 1; margin: 0; }
-      #idxMusic .tape-svg { flex: none; width: 104px; }
+      #idxMusic .tape-svg { flex: none; width: 108px; }
       #idxMusic .music-list { grid-column: 2; grid-row: 1; margin-top: 0; }
       #idxMusic .music-transport { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; }
       #idxMusic .music-transport .seq-btn { flex: none; padding: 4px 14px; }
@@ -5114,7 +5114,7 @@ var INK = (function () {
     var playing = false, built = false, volume = 0.8;
     var raf = null, angle = 0, lastTs = 0, elapsed = 0;
     var reelL, reelR, timeEl, playBtn;
-    var LX = 60, CY = 56, R = 50;   // plato del reproductor
+    var LX = 60, CY = 51, R = 43;   // plato del reproductor
     var VU_ROWS = 22, vuBars = [], vuLvl = [0, 0];
 
     function buildVU(parent) {
@@ -5132,29 +5132,35 @@ var INK = (function () {
       for (var i = 0; i < VU_ROWS; i++) segs[i].classList.toggle('lit', i >= VU_ROWS - n);
     }
 
-    // reproductor de CD (ref. cuerpo cuadrado con plato circular): cuerpo, plato que gira (dos medialunas a 45°),
-    // aro central con etiqueta (ahí el timecode). El único botón, «play», va debajo a la izquierda (HTML).
+    // reproductor de CD (ref.: bandeja tipo tocadiscos, sin el brazo): cubierta con el plato circular que gira (dos
+    // medialunas a 45°) y aro central con el timecode; debajo, un panel con texto a la izquierda y, a la derecha, un
+    // deslizador y dos botones de adorno. El único botón real, «play», va debajo a la izquierda (HTML).
     function cdSVG() {
-      var s = '<rect class="tape-ring" x="2" y="2" width="116" height="116" rx="7"/>';
+      var s = '<rect class="tape-ring" x="2" y="2" width="116" height="98" rx="3"/>';
+      s += '<rect class="tape-ring" x="2" y="104" width="116" height="26" rx="3"/>';
+      s += '<line class="tape-ring" x1="86" y1="104" x2="86" y2="130"/>';
+      [0, 1, 2].forEach(function (i) { s += '<line class="tape-ring" style="opacity:.55" x1="9" y1="' + (111 + i * 5) + '" x2="' + (9 + [30, 42, 24][i]) + '" y2="' + (111 + i * 5) + '"/>'; });
+      s += '<line class="tape-ring" x1="102" y1="108" x2="102" y2="118"/><rect class="tape-ring" x="99.5" y="111" width="5" height="3"/>';   // deslizador
+      s += '<circle class="tape-ring" cx="94" cy="124" r="2.4"/><circle class="tape-ring" cx="110" cy="124" r="2.4"/>';
       s += '<g class="reel-l">';
       s += '<circle class="tape-ring" cx="' + LX + '" cy="' + CY + '" r="' + R + '"/>';
       [-45, 135].forEach(function (c) {   // dos medialunas enfrentadas, a 45°
-        [0.58, 0.68, 0.78, 0.88].forEach(function (k) {
+        [0.62, 0.72, 0.82, 0.92].forEach(function (k) {
           var r = R * k, a0 = (c - 30) * Math.PI / 180, a1 = (c + 30) * Math.PI / 180;
           s += '<path class="tape-ring" d="M' + (LX + Math.cos(a0) * r).toFixed(1) + ' ' + (CY + Math.sin(a0) * r).toFixed(1) +
                ' A' + r.toFixed(1) + ' ' + r.toFixed(1) + ' 0 0 1 ' + (LX + Math.cos(a1) * r).toFixed(1) + ' ' + (CY + Math.sin(a1) * r).toFixed(1) + '"/>';
         });
       });
-      s += '<circle class="tape-dot" cx="' + LX + '" cy="' + (CY - R + 4) + '" r="1.6"/>';   // marca de giro en el borde
+      s += '<circle class="tape-dot" cx="' + LX + '" cy="' + (CY - R + 3.5) + '" r="1.5"/>';   // marca de giro en el borde
       s += '</g>';
-      s += '<circle class="tape-ring" cx="' + LX + '" cy="' + CY + '" r="21"/>';
-      s += '<circle class="tape-ring" cx="' + LX + '" cy="' + CY + '" r="16"/>';
+      s += '<circle class="tape-ring" cx="' + LX + '" cy="' + CY + '" r="18"/>';
+      s += '<circle class="tape-ring" cx="' + LX + '" cy="' + CY + '" r="14"/>';
       return s;
     }
 
     function mkBtn(label, fn) { var b = document.createElement('button'); b.className = 'seq-btn'; b.textContent = label; b.addEventListener('click', fn); return b; }
     function build() {
-      var W = 120, H = 120;
+      var W = 120, H = 132;
       var s = '<svg class="tape-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet">';
       s += cdSVG();
       s += '<text class="tape-time" x="' + LX + '" y="' + (CY + 3) + '" text-anchor="middle" style="font-size:9px">00:00</text>';
