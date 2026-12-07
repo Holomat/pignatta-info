@@ -351,6 +351,9 @@
     .contact-list { flex: 1; min-width: 0; white-space: nowrap; }
     .mail-env { cursor: pointer; }
     .proj-folder { cursor: default; }
+    /* isotipo de instagram a la altura de la tipografía, mismo trazo lineal */
+    .ig-ico { width: 0.95em; height: 0.95em; vertical-align: -0.12em; fill: none; stroke: currentColor; stroke-width: 2.1; }
+    .ig-ico .ig-dot { fill: currentColor; stroke: none; }
     #idxProj .sys-row { grid-template-columns: auto auto auto; column-gap: 8px; justify-content: start; cursor: pointer; }   /* [●] fondo bajo los proyectos */
     #rowModo .modo-sel { display: none; }   /* sin flechas ni nombre: el punto solo prende/apaga la atmósfera */
     /* carpeta: cerrada y plana en reposo; abierta en perspectiva al pasar el cursor por un proyecto */
@@ -1438,7 +1441,7 @@
           <svg class="mail-env" viewBox="0 0 66 58" aria-hidden="true" onclick="document.getElementById('mailCopy').click()"><rect class="tape-ring" x="1" y="6" width="64" height="46" rx="3"/><path class="tape-ring" d="M1 8 L33 31 L65 8"/></svg>
           <div class="contact-list">
             <div class="cv-item"><a class="cv-link" href="mailto:hola@pignatta.info" id="mailCopy" data-mail="hola@pignatta.info"><span class="mail-txt">hola@pignatta.info</span></a></div>
-            <div class="cv-item"><a class="cv-link" href="https://instagram.com/efe_defede" target="_blank" rel="noopener">instagram @efe_defede</a></div>
+            <div class="cv-item"><a class="cv-link" href="https://instagram.com/efe_defede" target="_blank" rel="noopener" aria-label="instagram @efe_defede"><svg class="ig-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.6"/><circle class="ig-dot" cx="17.6" cy="6.4" r="1.2"/></svg> @efe_defede</a></div>
           </div>
         </div>
       </div>
