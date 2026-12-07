@@ -1211,6 +1211,12 @@
 
     /* ── PROVISORIO (2026-12-06): solo nombre + bajada + reloj fijo, tema atmósfera. El resto queda en el archivo, oculto,
          mientras se repiensa el contenido. Para volver: borrar este bloque, `mv = 0` (MODO) y `FIJO` (reloj). ── */
+    #indexLinks a, #indexLinks a:hover, #indexLinks a:focus-visible { text-decoration: none; }   /* sin subrayado: el hover es la trama */
+    #indexLinks .cv-link { display: block; color: var(--text); }
+    #indexLinks .cv-item:focus-within::before, #indexLinks .cv-item:active::before {   /* teclado y táctil: la misma trama que el hover */
+      content: "▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒";
+      opacity: 0.5;
+    }
     #indexLinks { margin-top: calc(var(--lh) * 1em); }   /* un renglón más de aire entre la bajada y «proyectos» */
     #index, .menu-btn, .menu-m, section.menu-page { display: none !important; }
 
