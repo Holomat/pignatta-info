@@ -1246,7 +1246,7 @@
     #idxMusic .seq-vu { gap: round(0.24em, 1px); margin-left: round(0.48em, 1px); }
     #idxMusic .vu-seg::before { width: round(0.24em, 1px); height: round(0.24em, 1px); }   /* px enteros: las dos barras se dibujan idénticas */
     #idxMusic .music-play svg { width: 1.27em; height: 1.27em; }
-    #idxMusic .vu-bar { grid-template-rows: repeat(12, 1fr); width: round(0.48em, 1px); }
+    #idxMusic .vu-bar { grid-template-rows: repeat(14, round(0.32em, 1px)); align-self: start; width: round(0.48em, 1px); }   /* 14 puntos más juntos, del alto de las cintas */
     @media (min-width: 769px) {
       .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: auto;
               column-gap: 1.9em; row-gap: 0; height: auto; align-content: start; }
@@ -5160,7 +5160,7 @@ var INK = (function () {
     var raf = null, angle = 0, lastTs = 0, elapsed = 0;
     var reelL, reelR, timeEl, playBtn;
     var LX = 28, RX = 86, CY = 28, R = 28;   // carretes
-    var VU_ROWS = 12, vuBars = [], vuLvl = [0, 0];
+    var VU_ROWS = 14, vuBars = [], vuLvl = [0, 0];
 
     function buildVU(parent) {
       var vu = document.createElement('div'); vu.className = 'seq-vu'; vuBars = [];
