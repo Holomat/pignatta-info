@@ -1216,15 +1216,15 @@
     #indexLinks { margin-top: calc(var(--lh) * 1em); }   /* un renglón más de aire entre la bajada y «proyectos» */
     #index, .menu-btn, .menu-m, section.menu-page { display: none !important; }
     /* BARRA SUPERIOR (escritorio): columnas como en teenage engineering: título arriba, sublista debajo.
-       Columna 1 = nombre + bajada; 2 = proyectos; 3 = música (plato a la izquierda, lista al costado, play debajo a la izquierda); 5 = contacto. La 4 queda libre. */
+       Columna 1 = nombre + bajada; 2 = libre; 3 = proyectos; 4 = música (cintas, vúmetro, lista al costado; play y timecode debajo); 5 = contacto. */
     @media (min-width: 769px) {
       .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: auto;
               column-gap: 24px; row-gap: 0; height: auto; align-content: start; }
       .intro { grid-column: 1; grid-row: 1; }
       #indexLinks { display: contents; }
       #indexLinks .idx-group { grid-row: 1; }
-      #indexLinks .idx-group:nth-child(1) { grid-column: 2; }
-      #idxMusic   { grid-column: 3; }
+      #indexLinks .idx-group:nth-child(1) { grid-column: 3; }
+      #idxMusic   { grid-column: 4; }
       #idxMusic .music:not([hidden]) { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; align-items: start; }
       #idxMusic .music-main { grid-column: 1; grid-row: 1; margin: 0; }
       #idxMusic .tape-svg { flex: none; width: 110px; overflow: visible; }
