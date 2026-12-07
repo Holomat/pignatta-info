@@ -352,7 +352,7 @@
     .mail-env { cursor: pointer; }
     .proj-folder { cursor: default; }
     /* isotipo de instagram a la altura de la tipografía, mismo trazo lineal */
-    .ig-ico { width: 0.95em; height: 0.95em; vertical-align: -0.12em; fill: none; stroke: currentColor; stroke-width: 2.1; }
+    .ig-ico { width: 0.95em; height: 0.95em; vertical-align: -0.17em;   /* la base del isotipo coincide con la del @ */ fill: none; stroke: currentColor; stroke-width: 2.1; }
     .ig-ico .ig-dot { fill: currentColor; stroke: none; }
     #idxProj .sys-row { grid-template-columns: auto auto auto; column-gap: 8px; justify-content: start; cursor: pointer; }   /* [●] fondo bajo los proyectos */
     #rowModo .modo-sel { display: none; }   /* sin flechas ni nombre: el punto solo prende/apaga la atmósfera */
@@ -1243,10 +1243,10 @@
     #idxMusic .music-time { grid-column: 2; }
     #idxMusic .music-time { color: var(--text); }
     #idxMusic .music-transport .seq-btn { flex: none; padding: 0.16em 0; margin-left: -0.24em; border: 0; background: none; display: block; line-height: 0; }
-    #idxMusic .seq-vu { gap: 0.24em; margin-left: 0.48em; }
-    #idxMusic .vu-seg::before { width: 0.24em; height: 0.24em; }
+    #idxMusic .seq-vu { gap: round(0.24em, 1px); margin-left: round(0.48em, 1px); }
+    #idxMusic .vu-seg::before { width: round(0.24em, 1px); height: round(0.24em, 1px); }   /* px enteros: las dos barras se dibujan idénticas */
     #idxMusic .music-play svg { width: 1.27em; height: 1.27em; }
-    #idxMusic .vu-bar { grid-template-rows: repeat(12, 1fr); width: 0.48em; }
+    #idxMusic .vu-bar { grid-template-rows: repeat(12, 1fr); width: round(0.48em, 1px); }
     @media (min-width: 769px) {
       .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: auto;
               column-gap: 1.9em; row-gap: 0; height: auto; align-content: start; }
@@ -2274,7 +2274,7 @@ var INK = (function () {
   // carga: variante rotada por recarga, modo activo por defecto [●]
   try { mv = (parseInt(localStorage.getItem('modoVariant') || '0', 10) || 0) % MODO_VARIANTS; } catch (e) {}
   if (MODO_HIDDEN.indexOf(mv) !== -1) mv = modoStep(mv, 1);
-  mv = 8;                     // PROVISORIO: tema fijo «petróleo» (0 = atmósfera; sin rotación por recarga)
+  mv = 0;                     // PROVISORIO: tema fijo «atmósfera» (sin rotación por recarga)
   selectVariant(mv, false);   // instantáneo
 
   rowModo.addEventListener('click', function (e) {
@@ -5243,7 +5243,8 @@ var INK = (function () {
       if (reelL) reelL.setAttribute('transform', 'rotate(' + angle.toFixed(2) + ' ' + LX + ' ' + CY + ')');
       if (reelR) reelR.setAttribute('transform', 'rotate(' + angle.toFixed(2) + ' ' + RX + ' ' + CY + ')');
       if (timeEl) timeEl.textContent = fmt(elapsed);
-      for (var b = 0; b < 2; b++) { var tgt = 0.2 + 0.7 * Math.random(); vuLvl[b] += (tgt - vuLvl[b]) * 0.3; paintVU(b, vuLvl[b]); }   // VU simulado
+      var tgt = 0.2 + 0.7 * Math.random(); vuLvl[0] += (tgt - vuLvl[0]) * 0.3; vuLvl[1] = vuLvl[0];   // VU simulado: las dos barras iguales
+      paintVU(0, vuLvl[0]); paintVU(1, vuLvl[1]);
       raf = requestAnimationFrame(frame);
     }
     function play() {
