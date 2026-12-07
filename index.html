@@ -1227,7 +1227,7 @@
       #idxMusic   { grid-column: 3; }
       #idxMusic .music:not([hidden]) { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; align-items: start; }
       #idxMusic .music-main { grid-column: 1; grid-row: 1; margin: 0; }
-      #idxMusic .tape-svg { flex: none; width: 108px; }
+      #idxMusic .tape-svg { flex: none; width: 128px; }
       #idxMusic .music-list { grid-column: 2; grid-row: 1; margin-top: 0; }
       #idxMusic .music-transport { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; }
       #idxMusic .music-transport .seq-btn { flex: none; padding: 4px 14px; }
@@ -5114,7 +5114,7 @@ var INK = (function () {
     var playing = false, built = false, volume = 0.8;
     var raf = null, angle = 0, lastTs = 0, elapsed = 0;
     var reelL, reelR, timeEl, playBtn;
-    var LX = 70, CY = 101, R = 41;   // disco
+    var LX = 112, CY = 56, R = 44;   // disco
     var VU_ROWS = 22, vuBars = [], vuLvl = [0, 0];
 
     function buildVU(parent) {
@@ -5132,18 +5132,19 @@ var INK = (function () {
       for (var i = 0; i < VU_ROWS; i++) segs[i].classList.toggle('lit', i >= VU_ROWS - n);
     }
 
-    // reproductor portátil (ref.: Braun TP 1): asa arriba, cuerpo vertical con parlante de puntos (la trama del sitio),
-    // deslizador y dos interruptores a la izquierda, y el disco apoyado sobre la parte baja, que gira (dos medialunas a
-    // 45°) con el timecode en la etiqueta. El único botón real, «play», va debajo a la izquierda (HTML).
+    // reproductor portátil (ref.: Braun TP 1), vista zenital: cuerpo apaisado con el parlante de puntos (la trama del sitio),
+    // el logo, un deslizador y la ventana de escala; el disco, transparente, apoyado a la derecha y sobresaliendo del
+    // cuerpo. Gira (dos medialunas a 45°) y lleva el timecode en la etiqueta. El único botón real, «play», va debajo
+    // a la izquierda (HTML).
     function cdSVG() {
-      var s = '<path class="tape-ring" d="M30 18 V11 Q30 4 37 4 H83 Q90 4 90 11 V18"/>';   // asa
-      s += '<rect class="tape-ring" x="6" y="18" width="108" height="130" rx="4"/>';
+      var s = '<rect class="tape-ring" x="4" y="8" width="120" height="88" rx="4"/>';
       for (var y = -3; y <= 3; y++) for (var x = -3; x <= 3; x++) {   // parlante: puntos dentro de un círculo
-        var dx = x * 5.4, dy = y * 5.4; if (dx * dx + dy * dy > 17.5 * 17.5) continue;
-        s += '<circle class="tape-dot" cx="' + (58 + dx).toFixed(1) + '" cy="' + (40 + dy).toFixed(1) + '" r="1"/>';
+        var dx = x * 5.2, dy = y * 5.2; if (dx * dx + dy * dy > 17.5 * 17.5) continue;
+        s += '<circle class="tape-dot" cx="' + (36 + dx).toFixed(1) + '" cy="' + (34 + dy).toFixed(1) + '" r="1"/>';
       }
-      s += '<rect class="tape-ring" x="12" y="28" width="5" height="4"/><rect class="tape-ring" x="12" y="38" width="5" height="4"/>';   // interruptores
-      s += '<line class="tape-ring" x1="15" y1="82" x2="15" y2="128"/><rect class="tape-ring" x="12" y="96" width="6" height="4"/>';   // deslizador
+      s += '<rect class="tape-ring" x="64" y="14" width="11" height="6"/><line class="tape-ring" x1="69.5" y1="14" x2="69.5" y2="20"/>';   // logo
+      s += '<line class="tape-ring" x1="20" y1="62" x2="20" y2="86"/><rect class="tape-ring" x="17" y="66" width="6" height="4"/>';   // deslizador
+      s += '<rect class="tape-ring" x="30" y="68" width="30" height="18"/><line class="tape-ring" x1="30" y1="86" x2="60" y2="68"/>';   // ventana de escala
       s += '<g class="reel-l">';
       s += '<circle class="tape-ring" cx="' + LX + '" cy="' + CY + '" r="' + R + '"/>';
       [-45, 135].forEach(function (c) {   // dos medialunas enfrentadas, a 45°
@@ -5155,14 +5156,14 @@ var INK = (function () {
       });
       s += '<circle class="tape-dot" cx="' + LX + '" cy="' + (CY - R + 3.5) + '" r="1.5"/>';   // marca de giro en el borde
       s += '</g>';
+      s += '<circle class="tape-ring" cx="' + LX + '" cy="' + CY + '" r="21"/>';
       s += '<circle class="tape-ring" cx="' + LX + '" cy="' + CY + '" r="17"/>';
-      s += '<circle class="tape-ring" cx="' + LX + '" cy="' + CY + '" r="13.5"/>';
       return s;
     }
 
     function mkBtn(label, fn) { var b = document.createElement('button'); b.className = 'seq-btn'; b.textContent = label; b.addEventListener('click', fn); return b; }
     function build() {
-      var W = 120, H = 152;
+      var W = 160, H = 112;
       var s = '<svg class="tape-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet">';
       s += cdSVG();
       s += '<text class="tape-time" x="' + LX + '" y="' + (CY + 3) + '" text-anchor="middle" style="font-size:9px">00:00</text>';
