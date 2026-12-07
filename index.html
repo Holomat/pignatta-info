@@ -17,10 +17,10 @@
       --accent: #6fb7de;        /* celeste — aguja del reloj */
       --font:   'Inter', sans-serif;
       --mono:   'ABC Diatype Mono', ui-monospace, monospace;
-      --size:   12.6px;         /* +40% (9 → 12.6) */
+      --size:   clamp(12.6px, 0.741vw, 18.9px);   /* 12.6 hasta 1700px de ancho; crece con la pantalla hasta +50% (18.9) a 2550px */
       --lh:     1.45;           /* sin unidad: el interlineado escala con la fuente */
-      --row:    22px;           /* ritmo vertical, +40% (16 → 22) */
-      --edge:   17px;           /* padding de página, +40% (12 → 17) */
+      --row:    clamp(22px, 1.294vw, 33px);           /* ritmo vertical, +40% (16 → 22) */
+      --edge:   clamp(17px, 1vw, 25.5px);           /* padding de página, +40% (12 → 17) */
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -347,10 +347,10 @@
     .mail-ico { font-variant-emoji: text; }
     /* sobre: del ancho de un carrete (mismo trazo y escala que las cintas: 114 u → 110 px); la dirección a la derecha,
        como la lista junto a las cintas */
-    .contact-row { display: flex; align-items: flex-start; gap: 10px; }   /* sobre + lista a la derecha (como cintas + lista) */
+    .contact-row { display: flex; align-items: flex-start; gap: 0.8em; }   /* sobre + lista a la derecha (como cintas + lista) */
     .contact-list { flex: 1; min-width: 0; white-space: nowrap; }
     .mail-env { cursor: pointer; }
-    .mail-env { display: block; flex: none; width: 64px; height: auto; overflow: visible; }            /* ✉ lineal, no emoji de iphone */
+    .mail-env { display: block; flex: none; width: 5.08em; height: auto; overflow: visible; }   /* escala con la tipografía, como las cintas */
 
     .cat-toggle { cursor: pointer; user-select: none; }
     .cat-mark { color: var(--muted); }
@@ -1224,20 +1224,22 @@
     /* BARRA SUPERIOR (escritorio): columnas como en teenage engineering: título arriba, sublista debajo.
        Columna 1 = nombre + bajada; 2 = libre; 3 = proyectos; 4 = música (cintas, vúmetro, lista al costado; play y timecode debajo); 5 = contacto. */
     /* reproductor (todas las anchuras): cintas + vúmetro, lista al costado; play y timecode debajo */
-    #idxMusic .music:not([hidden]) { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; align-items: start; }
+    #idxMusic .music:not([hidden]) { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.8em; align-items: start; }
     #idxMusic .music-main { grid-column: 1; grid-row: 1; margin: 0; }
-    #idxMusic .tape-svg { flex: none; width: 110px; overflow: visible; }
+    #idxMusic .tape-svg { flex: none; width: 8.73em; overflow: visible; }
     #idxMusic .music-list { grid-column: 2; grid-row: 1; margin-top: 0; white-space: nowrap; }
-    #idxMusic .music-transport { grid-column: 1; grid-row: 2; width: 110px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin-top: 0; }
+    #idxMusic .music-transport { grid-column: 1; grid-row: 2; width: 8.73em; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin-top: 0; }
     #idxMusic .music-transport .music-play { justify-self: start; grid-column: 1; }
     #idxMusic .music-time { grid-column: 2; }
     #idxMusic .music-time { color: var(--text); }
-    #idxMusic .music-transport .seq-btn { flex: none; padding: 2px 0; margin-left: -3px; border: 0; background: none; display: block; line-height: 0; }
-    #idxMusic .seq-vu { gap: 3px; margin-left: 6px; }
-    #idxMusic .vu-bar { grid-template-rows: repeat(12, 1fr); width: 6px; }
+    #idxMusic .music-transport .seq-btn { flex: none; padding: 0.16em 0; margin-left: -0.24em; border: 0; background: none; display: block; line-height: 0; }
+    #idxMusic .seq-vu { gap: 0.24em; margin-left: 0.48em; }
+    #idxMusic .vu-seg::before { width: 0.24em; height: 0.24em; }
+    #idxMusic .music-play svg { width: 1.27em; height: 1.27em; }
+    #idxMusic .vu-bar { grid-template-rows: repeat(12, 1fr); width: 0.48em; }
     @media (min-width: 769px) {
       .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: auto;
-              column-gap: 24px; row-gap: 0; height: auto; align-content: start; }
+              column-gap: 1.9em; row-gap: 0; height: auto; align-content: start; }
       .intro { grid-column: 1; grid-row: 1; }
       #indexLinks { display: contents; }
       #indexLinks .idx-group { grid-row: 1; }
