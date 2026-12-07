@@ -1209,6 +1209,10 @@
       .menu-page__foot { margin-top: auto; padding-top: calc(var(--lh) * 2em); }
     }
 
+    /* ── PROVISORIO (2026-12-06): solo nombre + bajada + reloj fijo, tema atmósfera. El resto queda en el archivo, oculto,
+         mientras se repiensa el contenido. Para volver: borrar este bloque, `mv = 0` (MODO) y `FIJO` (reloj). ── */
+    #index, .menu-btn, .menu-m, section.menu-page { display: none !important; }
+
     .case-credits, .case-hero-credits { display: none; }
     .case-credits p, .case-hero-credits p { margin: 0; }
     .case-credits__name, .case-credits__role { display: block; }
@@ -2185,6 +2189,7 @@ var INK = (function () {
   // carga: variante rotada por recarga, modo activo por defecto [●]
   try { mv = (parseInt(localStorage.getItem('modoVariant') || '0', 10) || 0) % MODO_VARIANTS; } catch (e) {}
   if (MODO_HIDDEN.indexOf(mv) !== -1) mv = modoStep(mv, 1);
+  mv = 0;                     // PROVISORIO: tema fijo «atmósfera» (sin rotación por recarga)
   selectVariant(mv, false);   // instantáneo
 
   rowModo.addEventListener('click', function (e) {
@@ -5197,6 +5202,7 @@ var INK = (function () {
     var STAGGER = 350;              // aparecen de a uno
     var REDUCE = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var rowPuntos = document.getElementById('rowPuntos');
+    var FIJO = true;                // PROVISORIO: el reloj queda siempre a la vista (ni clic ni Esc lo quitan)
     var layer = null, circles = [], lastActivity = Date.now(), removed = 0, active = false;
 
     // un solo reloj de alto completo: toca el borde de arriba, el de abajo y el derecho (diámetro = alto de pantalla).
@@ -5237,7 +5243,7 @@ var INK = (function () {
     }
 
     function removeCircle(c) {
-      if (c.gone || !active) return;
+      if (FIJO || c.gone || !active) return;
       c.gone = true;
       c.el.style.transition = 'opacity 0.25s ease, scale 0.25s ease';
       c.el.style.opacity = '0'; c.el.style.scale = '0.3';
@@ -5246,6 +5252,7 @@ var INK = (function () {
       if (removed >= circles.length) setTimeout(function () { if (active) stop(); }, 320);   // los quitó todos → reinicia el contador
     }
     function stop() {
+      if (FIJO && layer) return;
       active = false;
       circles.forEach(function (c) { c.hands.forEach(function (x) { hands.delete(x); }); });
       window.removeEventListener('resize', layout);
@@ -5265,6 +5272,7 @@ var INK = (function () {
     setInterval(function () { if (!active && !REDUCE && Date.now() - lastActivity >= IDLE_MS) start(); }, 15000);
     // item "reloj": toggle manual
     if (rowPuntos) rowPuntos.addEventListener('click', function () { active ? stop() : start(); });
+    if (FIJO) start();
   })();
 
   // intro: renglones medidos (cada uno toma la trama al hover); se re-miden al cambiar el ancho
