@@ -351,6 +351,7 @@
     .contact-list { flex: 1; min-width: 0; white-space: nowrap; }
     .mail-env { cursor: pointer; }
     .proj-folder { cursor: default; }
+    #idxProj .sys-row { grid-template-columns: auto auto auto; column-gap: 8px; justify-content: start; cursor: pointer; }   /* [●] modo ‹ nombre › bajo los proyectos */
     /* carpeta: cerrada y plana en reposo; abierta en perspectiva al pasar el cursor por un proyecto */
     .proj-folder .fold-open { display: none; }
     #idxProj:has(.cv-item:hover) .proj-folder .fold-open { display: inline; }      /* sobre un proyecto: abierta, en perspectiva */
@@ -1416,6 +1417,15 @@
             <div class="cv-item"><a class="cv-link" href="https://instagram.com/holomate_" target="_blank" rel="noopener">holomate: controlador midi</a></div>
             <div class="cv-item"><a class="cv-link" href="https://saberesterritoriales.edu.uy" target="_blank" rel="noopener">saberes territoriales</a></div>
             <div class="cv-item"><a class="cv-link" href="https://riodelaplata.info" target="_blank" rel="noopener">río de la plata</a></div>
+            <div class="sys-row" id="rowModo">
+              <span class="checkbox">[<span class="mark"></span>]</span>
+              <span class="tag-label">Modo</span>
+              <span class="sys-extra modo-sel">
+                <button class="modo-arrow" id="modoPrev" aria-label="anterior">‹</button>
+                <span class="modo-name" id="modoName"></span>
+                <button class="modo-arrow" id="modoNext" aria-label="siguiente">›</button>
+              </span>
+            </div>
           </div>
         </div>
       </div>
@@ -1498,15 +1508,6 @@
       </div>
 
       <div class="idx-group" id="g-foot">
-        <div class="sys-row" id="rowModo">
-          <span class="checkbox">[<span class="mark"></span>]</span>
-          <span class="tag-label">Modo</span>
-          <span class="sys-extra modo-sel">
-            <button class="modo-arrow" id="modoPrev" aria-label="anterior">‹</button>
-            <span class="modo-name" id="modoName"></span>
-            <button class="modo-arrow" id="modoNext" aria-label="siguiente">›</button>
-          </span>
-        </div>
         <div class="unfold unfold--flush is-open" id="footUnfold"><div class="unfold__in"><div class="unfold__body"><p class="idx-foot">© 2026 federico pignatta</p></div></div></div>
       </div>
 
