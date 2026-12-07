@@ -1216,15 +1216,15 @@
     #indexLinks { margin-top: calc(var(--lh) * 1em); }   /* un renglón más de aire entre la bajada y «proyectos» */
     #index, .menu-btn, .menu-m, section.menu-page { display: none !important; }
     /* BARRA SUPERIOR (escritorio): columnas como en teenage engineering: título arriba, sublista debajo.
-       Columna 1 = nombre + bajada; 2 = música (reproductor, visible desde el inicio); 4 = proyectos; 5 = contacto. La 3 queda libre. */
+       Columna 1 = nombre + bajada; 3 = proyectos; 4 = música (reproductor, visible desde el inicio); 5 = contacto. La 2 queda libre. */
     @media (min-width: 769px) {
       .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: auto;
               column-gap: 24px; row-gap: 0; height: auto; align-content: start; }
       .intro { grid-column: 1; grid-row: 1; }
       #indexLinks { display: contents; }
       #indexLinks .idx-group { grid-row: 1; }
-      #indexLinks .idx-group:nth-child(1) { grid-column: 4; }
-      #idxMusic   { grid-column: 2; }
+      #indexLinks .idx-group:nth-child(1) { grid-column: 3; }
+      #idxMusic   { grid-column: 4; }
       #idxContact { grid-column: 5; }
     }
 
