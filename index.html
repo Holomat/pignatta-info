@@ -1211,6 +1211,8 @@
 
     /* ── PROVISORIO (2026-12-06): solo nombre + bajada + reloj fijo, tema atmósfera. El resto queda en el archivo, oculto,
          mientras se repiensa el contenido. Para volver: borrar este bloque, `mv = 0` (MODO) y `FIJO` (reloj). ── */
+    #indexLinks a.tag-row { text-decoration: none; cursor: pointer; }
+    #indexLinks .tag-row > .tag-label { white-space: nowrap; }
     #index, .menu-btn, .menu-m, section.menu-page { display: none !important; }
 
     .case-credits, .case-hero-credits { display: none; }
@@ -1366,13 +1368,12 @@
     <!-- LISTA VISIBLE (provisorio): enlaces externos con el mismo lenguaje de renglón [ ] del índice -->
     <nav class="index" id="indexLinks" aria-label="enlaces">
       <div class="idx-group">
-        <div class="cv-head"><span class="mail-ico">✉&#xFE0E;</span> Si algo de lo que viste acá te resultó interesante, escribime.</div>
-        <div class="cv-item"><a class="cv-link" href="mailto:hola@pignatta.info" id="mailCopy" data-mail="hola@pignatta.info">→ <span class="mail-txt">hola@pignatta.info</span></a></div>
+        <div class="cv-item"><a class="cv-link" href="mailto:hola@pignatta.info" id="mailCopy" data-mail="hola@pignatta.info"><span class="mail-ico">✉&#xFE0E;</span> <span class="mail-txt">hola@pignatta.info</span></a></div>
       </div>
       <div class="idx-group">
-        <div class="cv-head">→ Proyectos colaborativos de autoría</div>
-        <div class="cv-item"><a class="cv-link" href="https://play.holomate.cc" target="_blank" rel="noopener">Holomate play</a></div>
-        <div class="cv-item"><a class="cv-link" href="https://saberesterritoriales.edu.uy" target="_blank" rel="noopener">Saberes territoriales</a></div>
+        <p class="idx-label">proyectos</p>
+        <a class="tag-row" href="https://play.holomate.cc" target="_blank" rel="noopener"><span class="checkbox">[<span class="mark"></span>]</span><span class="tag-label">holomate play</span></a>
+        <a class="tag-row" href="https://saberesterritoriales.edu.uy" target="_blank" rel="noopener"><span class="checkbox">[<span class="mark"></span>]</span><span class="tag-label">saberes territoriales</span></a>
       </div>
     </nav>
 
