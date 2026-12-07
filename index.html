@@ -5114,7 +5114,7 @@ var INK = (function () {
     var playing = false, built = false, volume = 0.8;
     var raf = null, angle = 0, lastTs = 0, elapsed = 0;
     var reelL, reelR, timeEl, playBtn;
-    var LX = 60, CY = 51, R = 43;   // plato del reproductor
+    var LX = 70, CY = 101, R = 41;   // disco
     var VU_ROWS = 22, vuBars = [], vuLvl = [0, 0];
 
     function buildVU(parent) {
@@ -5132,16 +5132,18 @@ var INK = (function () {
       for (var i = 0; i < VU_ROWS; i++) segs[i].classList.toggle('lit', i >= VU_ROWS - n);
     }
 
-    // reproductor de CD (ref.: bandeja tipo tocadiscos, sin el brazo): cubierta con el plato circular que gira (dos
-    // medialunas a 45°) y aro central con el timecode; debajo, un panel con texto a la izquierda y, a la derecha, un
-    // deslizador y dos botones de adorno. El único botón real, «play», va debajo a la izquierda (HTML).
+    // reproductor portátil (ref.: Braun TP 1): asa arriba, cuerpo vertical con parlante de puntos (la trama del sitio),
+    // deslizador y dos interruptores a la izquierda, y el disco apoyado sobre la parte baja, que gira (dos medialunas a
+    // 45°) con el timecode en la etiqueta. El único botón real, «play», va debajo a la izquierda (HTML).
     function cdSVG() {
-      var s = '<rect class="tape-ring" x="2" y="2" width="116" height="98" rx="3"/>';
-      s += '<rect class="tape-ring" x="2" y="104" width="116" height="26" rx="3"/>';
-      s += '<line class="tape-ring" x1="86" y1="104" x2="86" y2="130"/>';
-      [0, 1, 2].forEach(function (i) { s += '<line class="tape-ring" style="opacity:.55" x1="9" y1="' + (111 + i * 5) + '" x2="' + (9 + [30, 42, 24][i]) + '" y2="' + (111 + i * 5) + '"/>'; });
-      s += '<line class="tape-ring" x1="102" y1="108" x2="102" y2="118"/><rect class="tape-ring" x="99.5" y="111" width="5" height="3"/>';   // deslizador
-      s += '<circle class="tape-ring" cx="94" cy="124" r="2.4"/><circle class="tape-ring" cx="110" cy="124" r="2.4"/>';
+      var s = '<path class="tape-ring" d="M30 18 V11 Q30 4 37 4 H83 Q90 4 90 11 V18"/>';   // asa
+      s += '<rect class="tape-ring" x="6" y="18" width="108" height="130" rx="4"/>';
+      for (var y = -3; y <= 3; y++) for (var x = -3; x <= 3; x++) {   // parlante: puntos dentro de un círculo
+        var dx = x * 5.4, dy = y * 5.4; if (dx * dx + dy * dy > 17.5 * 17.5) continue;
+        s += '<circle class="tape-dot" cx="' + (58 + dx).toFixed(1) + '" cy="' + (40 + dy).toFixed(1) + '" r="1"/>';
+      }
+      s += '<rect class="tape-ring" x="12" y="28" width="5" height="4"/><rect class="tape-ring" x="12" y="38" width="5" height="4"/>';   // interruptores
+      s += '<line class="tape-ring" x1="15" y1="82" x2="15" y2="128"/><rect class="tape-ring" x="12" y="96" width="6" height="4"/>';   // deslizador
       s += '<g class="reel-l">';
       s += '<circle class="tape-ring" cx="' + LX + '" cy="' + CY + '" r="' + R + '"/>';
       [-45, 135].forEach(function (c) {   // dos medialunas enfrentadas, a 45°
@@ -5153,14 +5155,14 @@ var INK = (function () {
       });
       s += '<circle class="tape-dot" cx="' + LX + '" cy="' + (CY - R + 3.5) + '" r="1.5"/>';   // marca de giro en el borde
       s += '</g>';
-      s += '<circle class="tape-ring" cx="' + LX + '" cy="' + CY + '" r="18"/>';
-      s += '<circle class="tape-ring" cx="' + LX + '" cy="' + CY + '" r="14"/>';
+      s += '<circle class="tape-ring" cx="' + LX + '" cy="' + CY + '" r="17"/>';
+      s += '<circle class="tape-ring" cx="' + LX + '" cy="' + CY + '" r="13.5"/>';
       return s;
     }
 
     function mkBtn(label, fn) { var b = document.createElement('button'); b.className = 'seq-btn'; b.textContent = label; b.addEventListener('click', fn); return b; }
     function build() {
-      var W = 120, H = 132;
+      var W = 120, H = 152;
       var s = '<svg class="tape-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet">';
       s += cdSVG();
       s += '<text class="tape-time" x="' + LX + '" y="' + (CY + 3) + '" text-anchor="middle" style="font-size:9px">00:00</text>';
