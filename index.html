@@ -1227,10 +1227,11 @@
       #idxMusic   { grid-column: 3; }
       #idxMusic .music:not([hidden]) { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; align-items: start; }
       #idxMusic .music-main { grid-column: 1; grid-row: 1; margin: 0; }
-      #idxMusic .tape-svg { flex: none; width: 128px; }
+      #idxMusic .tape-svg { flex: none; width: 132px; overflow: visible; }
       #idxMusic .music-list { grid-column: 2; grid-row: 1; margin-top: 0; }
-      #idxMusic .music-transport { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; }
-      #idxMusic .music-transport .seq-btn { flex: none; padding: 6px 0; border: 0; background: none; display: block; line-height: 0; }
+      #idxMusic .music-transport { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; align-items: center; gap: 12px; margin-top: 10px; }
+      #idxMusic .music-time { color: var(--text); }
+      #idxMusic .music-transport .seq-btn { flex: none; padding: 6px 0; margin-left: -3px; border: 0; background: none; display: block; line-height: 0; }
       #idxMusic .seq-vu { display: none; }
       #idxContact { grid-column: 5; }
     }
@@ -5114,7 +5115,7 @@ var INK = (function () {
     var playing = false, built = false, volume = 0.8;
     var raf = null, angle = 0, lastTs = 0, elapsed = 0;
     var reelL, reelR, timeEl, playBtn;
-    var LX = 38, RX = 90, CY = 36, R = 24;   // carretes
+    var LX = 28, RX = 86, CY = 28, R = 28;   // carretes
     var VU_ROWS = 22, vuBars = [], vuLvl = [0, 0];
 
     function buildVU(parent) {
@@ -5160,22 +5161,22 @@ var INK = (function () {
     }
     function mkBtn(label, fn) { var b = document.createElement('button'); b.className = 'seq-btn'; b.textContent = label; b.addEventListener('click', fn); return b; }
     function build() {
-      var W = 128, H = 96;
+      var W = 114, H = 58;
       var s = '<svg class="tape-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet">';
       s += cdSVG();
-      s += '<text class="tape-time" x="64" y="90" text-anchor="middle" style="font-size:9px">00:00</text>';
       s += '</svg>';
       var holder = document.createElement('div'); holder.innerHTML = s;
       var main = document.createElement('div'); main.className = 'music-main';
       main.appendChild(holder.firstChild);   // svg
       buildVU(main);                          // vúmetro al costado
       panel.appendChild(main);
-      timeEl = panel.querySelector('.tape-time');
+      timeEl = panel.querySelector('.music-time');
 
       var tr = document.createElement('div'); tr.className = 'music-transport';
       playBtn = mkBtn('', function () { playing ? stop() : play(); });
       playBtn.classList.add('music-play'); setPlayIcon(false);
-      tr.appendChild(playBtn);   // un solo botón: ▶ / ■, lleno y sin trazo
+      var tm = document.createElement('span'); tm.className = 'music-time'; tm.textContent = '00:00';
+      tr.appendChild(playBtn); tr.appendChild(tm);   // un solo botón: ▶ / ■, lleno y sin trazo
       panel.appendChild(tr);
 
       var list = document.createElement('div'); list.className = 'cv-section music-list';
