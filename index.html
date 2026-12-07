@@ -344,7 +344,9 @@
       margin-bottom: var(--row);
     }
     .brand-mark__star { font-variant-emoji: text; color: #34c759; }   /* punto verde · fuerza el glifo como texto, no emoji (mobile) */
-    .mail-ico { font-variant-emoji: text; }            /* ✉ lineal, no emoji de iphone */
+    .mail-ico { font-variant-emoji: text; }
+    /* sobre: mismo trazo y escala que las cintas (114 u → 110 px) */
+    .mail-env { display: block; width: 87px; height: auto; overflow: visible; }            /* ✉ lineal, no emoji de iphone */
 
     .cat-toggle { cursor: pointer; user-select: none; }
     .cat-mark { color: var(--muted); }
@@ -1217,6 +1219,18 @@
     #index, .menu-btn, .menu-m, section.menu-page { display: none !important; }
     /* BARRA SUPERIOR (escritorio): columnas como en teenage engineering: título arriba, sublista debajo.
        Columna 1 = nombre + bajada; 2 = libre; 3 = proyectos; 4 = música (cintas, vúmetro, lista al costado; play y timecode debajo); 5 = contacto. */
+    /* reproductor (todas las anchuras): cintas + vúmetro, lista al costado; play y timecode debajo */
+    #idxMusic .music:not([hidden]) { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; align-items: start; }
+    #idxMusic .music-main { grid-column: 1; grid-row: 1; margin: 0; }
+    #idxMusic .tape-svg { flex: none; width: 110px; overflow: visible; }
+    #idxMusic .music-list { grid-column: 2; grid-row: 1; margin-top: 0; white-space: nowrap; }
+    #idxMusic .music-transport { grid-column: 1; grid-row: 2; width: 110px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin-top: 0; }
+    #idxMusic .music-transport .music-play { justify-self: start; grid-column: 1; }
+    #idxMusic .music-time { grid-column: 2; }
+    #idxMusic .music-time { color: var(--text); }
+    #idxMusic .music-transport .seq-btn { flex: none; padding: 2px 0; margin-left: -3px; border: 0; background: none; display: block; line-height: 0; }
+    #idxMusic .seq-vu { gap: 3px; margin-left: 6px; }
+    #idxMusic .vu-bar { grid-template-rows: repeat(12, 1fr); width: 6px; }
     @media (min-width: 769px) {
       .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: auto;
               column-gap: 24px; row-gap: 0; height: auto; align-content: start; }
@@ -1225,17 +1239,6 @@
       #indexLinks .idx-group { grid-row: 1; }
       #indexLinks .idx-group:nth-child(1) { grid-column: 3; }
       #idxMusic   { grid-column: 4; }
-      #idxMusic .music:not([hidden]) { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; align-items: start; }
-      #idxMusic .music-main { grid-column: 1; grid-row: 1; margin: 0; }
-      #idxMusic .tape-svg { flex: none; width: 110px; overflow: visible; }
-      #idxMusic .music-list { grid-column: 2; grid-row: 1; margin-top: 0; white-space: nowrap; }
-      #idxMusic .music-transport { grid-column: 1; grid-row: 2; width: 110px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin-top: 0; }
-      #idxMusic .music-transport .music-play { justify-self: start; grid-column: 1; }
-      #idxMusic .music-time { grid-column: 2; }
-      #idxMusic .music-time { color: var(--text); }
-      #idxMusic .music-transport .seq-btn { flex: none; padding: 2px 0; margin-left: -3px; border: 0; background: none; display: block; line-height: 0; }
-      #idxMusic .seq-vu { gap: 3px; margin-left: 6px; }
-      #idxMusic .vu-bar { grid-template-rows: repeat(12, 1fr); width: 6px; }
       #idxContact { grid-column: 5; }
     }
 
@@ -1401,9 +1404,8 @@
       <div class="idx-group" id="idxMusic" role="group" aria-label="música">
         <div class="music" id="music" hidden></div>
       </div>
-      <div class="idx-group" id="idxContact">
-        <p class="idx-label">contacto</p>
-        <div class="cv-item"><a class="cv-link" href="mailto:hola@pignatta.info" id="mailCopy" data-mail="hola@pignatta.info"><span class="mail-ico">✉&#xFE0E;</span> <span class="mail-txt">hola@pignatta.info</span></a></div>
+      <div class="idx-group" id="idxContact" role="group" aria-label="contacto">
+        <div class="cv-item"><a class="cv-link" href="mailto:hola@pignatta.info" id="mailCopy" data-mail="hola@pignatta.info"><svg class="mail-env" viewBox="0 0 90 58" aria-hidden="true"><rect class="tape-ring" x="1" y="1" width="88" height="56" rx="3"/><path class="tape-ring" d="M1 3 L45 33 L89 3"/></svg><span class="mail-txt">hola@pignatta.info</span></a></div>
       </div>
     </nav>
 
