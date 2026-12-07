@@ -1216,7 +1216,7 @@
     #indexLinks { margin-top: calc(var(--lh) * 1em); }   /* un renglón más de aire entre la bajada y «proyectos» */
     #index, .menu-btn, .menu-m, section.menu-page { display: none !important; }
     /* BARRA SUPERIOR (escritorio): columnas como en teenage engineering: título arriba, sublista debajo.
-       Columna 1 = nombre + bajada; 2 = proyectos; 3 = música (CD a la izquierda, lista al costado, botones debajo); 5 = contacto. La 4 queda libre. */
+       Columna 1 = nombre + bajada; 2 = proyectos; 3 = música (plato a la izquierda, lista al costado, play debajo a la izquierda); 5 = contacto. La 4 queda libre. */
     @media (min-width: 769px) {
       .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: auto;
               column-gap: 24px; row-gap: 0; height: auto; align-content: start; }
@@ -1227,9 +1227,11 @@
       #idxMusic   { grid-column: 3; }
       #idxMusic .music:not([hidden]) { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; align-items: start; }
       #idxMusic .music-main { grid-column: 1; grid-row: 1; margin: 0; }
-      #idxMusic .tape-svg { flex: none; width: 96px; }
+      #idxMusic .tape-svg { flex: none; width: 104px; }
       #idxMusic .music-list { grid-column: 2; grid-row: 1; margin-top: 0; }
-      #idxMusic .music-transport { grid-column: 1 / -1; grid-row: 2; flex-wrap: wrap; }
+      #idxMusic .music-transport { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; }
+      #idxMusic .music-transport .seq-btn { flex: none; padding: 4px 14px; }
+      #idxMusic .seq-vu { display: none; }
       #idxContact { grid-column: 5; }
     }
 
@@ -5112,7 +5114,7 @@ var INK = (function () {
     var playing = false, built = false, volume = 0.8;
     var raf = null, angle = 0, lastTs = 0, elapsed = 0;
     var reelL, reelR, timeEl, playBtn;
-    var LX = 60, CY = 60, R = 56;   // CD: círculo único
+    var LX = 60, CY = 56, R = 50;   // plato del reproductor
     var VU_ROWS = 22, vuBars = [], vuLvl = [0, 0];
 
     function buildVU(parent) {
@@ -5130,29 +5132,32 @@ var INK = (function () {
       for (var i = 0; i < VU_ROWS; i++) segs[i].classList.toggle('lit', i >= VU_ROWS - n);
     }
 
-    // CD girando: un círculo con el brillo en dos medialunas enfrentadas a 45° (arcos concéntricos), el agujero y el aro central
+    // reproductor de CD (ref. cuerpo cuadrado con plato circular): cuerpo, plato que gira (dos medialunas a 45°),
+    // aro central con etiqueta (ahí el timecode). El único botón, «play», va debajo a la izquierda (HTML).
     function cdSVG() {
-      var s = '<circle class="tape-ring" cx="' + LX + '" cy="' + CY + '" r="' + R + '"/>';
-      s += '<circle class="tape-ring" cx="' + LX + '" cy="' + CY + '" r="' + (R * 0.3).toFixed(1) + '"/>';
+      var s = '<rect class="tape-ring" x="2" y="2" width="116" height="116" rx="7"/>';
       s += '<g class="reel-l">';
-      [-45, 135].forEach(function (c) {   // dos medialunas enfrentadas, a 45° (arriba-derecha y abajo-izquierda)
-        [0.5, 0.62, 0.74, 0.86].forEach(function (k) {
-          var r = R * k, a0 = (c - 32) * Math.PI / 180, a1 = (c + 32) * Math.PI / 180;
+      s += '<circle class="tape-ring" cx="' + LX + '" cy="' + CY + '" r="' + R + '"/>';
+      [-45, 135].forEach(function (c) {   // dos medialunas enfrentadas, a 45°
+        [0.58, 0.68, 0.78, 0.88].forEach(function (k) {
+          var r = R * k, a0 = (c - 30) * Math.PI / 180, a1 = (c + 30) * Math.PI / 180;
           s += '<path class="tape-ring" d="M' + (LX + Math.cos(a0) * r).toFixed(1) + ' ' + (CY + Math.sin(a0) * r).toFixed(1) +
                ' A' + r.toFixed(1) + ' ' + r.toFixed(1) + ' 0 0 1 ' + (LX + Math.cos(a1) * r).toFixed(1) + ' ' + (CY + Math.sin(a1) * r).toFixed(1) + '"/>';
         });
       });
+      s += '<circle class="tape-dot" cx="' + LX + '" cy="' + (CY - R + 4) + '" r="1.6"/>';   // marca de giro en el borde
       s += '</g>';
-      s += '<circle class="tape-dot" cx="' + LX + '" cy="' + CY + '" r="3"/>';
+      s += '<circle class="tape-ring" cx="' + LX + '" cy="' + CY + '" r="21"/>';
+      s += '<circle class="tape-ring" cx="' + LX + '" cy="' + CY + '" r="16"/>';
       return s;
     }
 
     function mkBtn(label, fn) { var b = document.createElement('button'); b.className = 'seq-btn'; b.textContent = label; b.addEventListener('click', fn); return b; }
     function build() {
-      var W = 120, H = 138;
+      var W = 120, H = 120;
       var s = '<svg class="tape-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet">';
       s += cdSVG();
-      s += '<text class="tape-time" x="' + LX + '" y="' + (H - 4) + '" text-anchor="middle">00:00</text>';
+      s += '<text class="tape-time" x="' + LX + '" y="' + (CY + 3) + '" text-anchor="middle" style="font-size:9px">00:00</text>';
       s += '</svg>';
       var holder = document.createElement('div'); holder.innerHTML = s;
       var main = document.createElement('div'); main.className = 'music-main';
@@ -5163,11 +5168,7 @@ var INK = (function () {
 
       var tr = document.createElement('div'); tr.className = 'music-transport';
       playBtn = mkBtn('play', function () { playing ? stop() : play(); });
-      tr.appendChild(mkBtn('‹', prev));
-      tr.appendChild(playBtn);
-      tr.appendChild(mkBtn('›', next));
-      tr.appendChild(mkBtn('vol−', function () { setVol(-1); }));
-      tr.appendChild(mkBtn('vol+', function () { setVol(1); }));
+      tr.appendChild(playBtn);   // un solo botón: play / stop
       panel.appendChild(tr);
 
       var list = document.createElement('div'); list.className = 'cv-section music-list';
