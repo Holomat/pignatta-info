@@ -351,7 +351,7 @@
     .contact-list { flex: 1; min-width: 0; white-space: nowrap; }
     .mail-env { cursor: pointer; }
     .proj-folder { cursor: default; }
-    #idxProj .sys-row { grid-template-columns: auto auto auto; column-gap: 8px; justify-content: start; cursor: pointer; }   /* [●] modo ‹ nombre › bajo los proyectos */
+    #idxProj .sys-row { grid-template-columns: auto auto auto; column-gap: 8px; justify-content: start; cursor: pointer; }   /* [●] fondo ‹ nombre › bajo los proyectos */
     /* carpeta: cerrada y plana en reposo; abierta en perspectiva al pasar el cursor por un proyecto */
     .proj-folder .fold-open { display: none; }
     #idxProj:has(.cv-item:hover) .proj-folder .fold-open { display: inline; }      /* sobre un proyecto: abierta, en perspectiva */
@@ -1419,7 +1419,7 @@
             <div class="cv-item"><a class="cv-link" href="https://riodelaplata.info" target="_blank" rel="noopener">río de la plata</a></div>
             <div class="sys-row" id="rowModo">
               <span class="checkbox">[<span class="mark"></span>]</span>
-              <span class="tag-label">Modo</span>
+              <span class="tag-label">Fondo</span>
               <span class="sys-extra modo-sel">
                 <button class="modo-arrow" id="modoPrev" aria-label="anterior">‹</button>
                 <span class="modo-name" id="modoName"></span>
@@ -2248,12 +2248,23 @@ var INK = (function () {
     else bodyVariant(idx);
   }
 
+  // FONDO: [●] = atmósfera (el gradiente elegido con ‹ ›). [ ] = claro u oscuro según la hora local:
+  // de día (7 a 20 h) «niebla»; de noche, negro.
+  var FONDO_DIA = 10;                   // niebla
+  function esDeDia() { var h = new Date().getHours(); return h >= 7 && h < 20; }
   function setModo(on) {
     if (on) { selectVariant(mv, true); return; }
     modoOn = false;
     setRow(rowModo, false);
-    modoLayers.forEach(function (l) { l.classList.remove('show'); });  // funde a negro
-    bodyBlack();
+    if (esDeDia()) {
+      if (modoName) modoName.textContent = MODO_NAMES[FONDO_DIA];
+      crossfade(FONDO_DIA, true);
+      setTimeout(function () { if (!modoOn) bodyVariant(FONDO_DIA); }, 450);
+    } else {
+      if (modoName) modoName.textContent = 'negro';
+      modoLayers.forEach(function (l) { l.classList.remove('show'); });  // funde a negro
+      bodyBlack();
+    }
   }
 
   // carga: variante rotada por recarga, modo activo por defecto [●]
