@@ -1211,6 +1211,7 @@
 
     /* ── PROVISORIO (2026-12-06): solo nombre + bajada + reloj fijo, tema atmósfera. El resto queda en el archivo, oculto,
          mientras se repiensa el contenido. Para volver: borrar este bloque, `mv = 0` (MODO) y `FIJO` (reloj). ── */
+    #indexLinks { margin-top: calc(var(--lh) * 1em); }   /* un renglón más de aire entre la bajada y «proyectos» */
     #index, .menu-btn, .menu-m, section.menu-page { display: none !important; }
 
     .case-credits, .case-hero-credits { display: none; }
@@ -2203,7 +2204,7 @@ var INK = (function () {
   // carga: variante rotada por recarga, modo activo por defecto [●]
   try { mv = (parseInt(localStorage.getItem('modoVariant') || '0', 10) || 0) % MODO_VARIANTS; } catch (e) {}
   if (MODO_HIDDEN.indexOf(mv) !== -1) mv = modoStep(mv, 1);
-  mv = 0;                     // PROVISORIO: tema fijo «atmósfera» (sin rotación por recarga)
+  mv = 8;                     // PROVISORIO: tema fijo «petróleo» (0 = atmósfera; sin rotación por recarga)
   selectVariant(mv, false);   // instantáneo
 
   rowModo.addEventListener('click', function (e) {
