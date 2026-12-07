@@ -1215,21 +1215,18 @@
     #indexLinks .cv-link { display: block; color: var(--text); }
     #indexLinks { margin-top: calc(var(--lh) * 1em); }   /* un renglón más de aire entre la bajada y «proyectos» */
     #index, .menu-btn, .menu-m, section.menu-page { display: none !important; }
-    /* BARRA SUPERIOR (escritorio): una sola lista en un renglón. Columna 1 = nombre (con la bajada debajo);
-       columnas 2–5 = los cuatro proyectos; columna 6 = correo. */
+    /* BARRA SUPERIOR (escritorio): columnas como en teenage engineering: título arriba, sublista debajo.
+       Columna 1 = nombre + bajada; 2 = holomate (play · controlador midi); 3 = saberes; 4 = río de la plata; 5 = contacto. */
     @media (min-width: 769px) {
-      .grid { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: auto;
+      .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: auto;
               column-gap: 24px; row-gap: 0; height: auto; align-content: start; }
-      .intro, #indexLinks, #indexLinks .idx-group { display: contents; }
-      .brand-name { grid-column: 1; grid-row: 1; }
-      .brand-tag  { grid-column: 1; grid-row: 2; }
-      #indexLinks .idx-label { display: none; }
-      #indexLinks .idx-group:first-child .cv-item { grid-row: 1; }
-      #indexLinks .idx-group:first-child .cv-item:nth-of-type(1) { grid-column: 2; }
-      #indexLinks .idx-group:first-child .cv-item:nth-of-type(2) { grid-column: 3; }
-      #indexLinks .idx-group:first-child .cv-item:nth-of-type(3) { grid-column: 4; }
-      #indexLinks .idx-group:first-child .cv-item:nth-of-type(4) { grid-column: 5; }
-      #indexLinks .idx-group + .idx-group .cv-item { grid-column: 6; grid-row: 1; }
+      .intro { grid-column: 1; grid-row: 1; }
+      #indexLinks { display: contents; }
+      #indexLinks .idx-group { grid-row: 1; }
+      #indexLinks .idx-group:nth-child(1) { grid-column: 2; }
+      #indexLinks .idx-group:nth-child(2) { grid-column: 3; }
+      #indexLinks .idx-group:nth-child(3) { grid-column: 4; }
+      #indexLinks .idx-group:nth-child(4) { grid-column: 5; }
     }
 
     .case-credits, .case-hero-credits { display: none; }
@@ -1385,13 +1382,14 @@
     <!-- LISTA VISIBLE (provisorio): enlaces externos con el mismo lenguaje de renglón [ ] del índice -->
     <nav class="index" id="indexLinks" aria-label="enlaces">
       <div class="idx-group">
-        <p class="idx-label">proyectos</p>
-        <div class="cv-item"><a class="cv-link" href="https://play.holomate.cc" target="_blank" rel="noopener">holomate play</a></div>
-        <div class="cv-item"><a class="cv-link" href="https://instagram.com/holomate_" target="_blank" rel="noopener">holomate: controlador midi</a></div>
-        <div class="cv-item"><a class="cv-link" href="https://saberesterritoriales.edu.uy" target="_blank" rel="noopener">saberes territoriales</a></div>
-        <div class="cv-item"><a class="cv-link" href="https://riodelaplata.info" target="_blank" rel="noopener">río de la plata</a></div>
+        <p class="idx-label">holomate</p>
+        <div class="cv-item"><a class="cv-link" href="https://play.holomate.cc" target="_blank" rel="noopener">play</a></div>
+        <div class="cv-item"><a class="cv-link" href="https://instagram.com/holomate_" target="_blank" rel="noopener">controlador midi</a></div>
       </div>
+      <div class="idx-group"><div class="cv-item"><a class="cv-link" href="https://saberesterritoriales.edu.uy" target="_blank" rel="noopener">saberes territoriales</a></div></div>
+      <div class="idx-group"><div class="cv-item"><a class="cv-link" href="https://riodelaplata.info" target="_blank" rel="noopener">río de la plata</a></div></div>
       <div class="idx-group">
+        <p class="idx-label">contacto</p>
         <div class="cv-item"><a class="cv-link" href="mailto:hola@pignatta.info" id="mailCopy" data-mail="hola@pignatta.info"><span class="mail-ico">✉&#xFE0E;</span> <span class="mail-txt">hola@pignatta.info</span></a></div>
       </div>
     </nav>
