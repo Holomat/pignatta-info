@@ -345,8 +345,10 @@
     }
     .brand-mark__star { font-variant-emoji: text; color: #34c759; }   /* punto verde · fuerza el glifo como texto, no emoji (mobile) */
     .mail-ico { font-variant-emoji: text; }
-    /* sobre: mismo trazo y escala que las cintas (114 u → 110 px) */
-    .mail-env { display: block; width: 87px; height: auto; overflow: visible; }            /* ✉ lineal, no emoji de iphone */
+    /* sobre: del ancho de un carrete (mismo trazo y escala que las cintas: 114 u → 110 px); la dirección a la derecha,
+       como la lista junto a las cintas */
+    #indexLinks #mailCopy { display: flex; align-items: flex-start; gap: 10px; }
+    .mail-env { display: block; flex: none; width: 56px; height: auto; overflow: visible; }            /* ✉ lineal, no emoji de iphone */
 
     .cat-toggle { cursor: pointer; user-select: none; }
     .cat-mark { color: var(--muted); }
@@ -1405,7 +1407,7 @@
         <div class="music" id="music" hidden></div>
       </div>
       <div class="idx-group" id="idxContact" role="group" aria-label="contacto">
-        <div class="cv-item"><a class="cv-link" href="mailto:hola@pignatta.info" id="mailCopy" data-mail="hola@pignatta.info"><svg class="mail-env" viewBox="0 0 90 58" aria-hidden="true"><rect class="tape-ring" x="1" y="1" width="88" height="56" rx="3"/><path class="tape-ring" d="M1 3 L45 33 L89 3"/></svg><span class="mail-txt">hola@pignatta.info</span></a></div>
+        <div class="cv-item"><a class="cv-link" href="mailto:hola@pignatta.info" id="mailCopy" data-mail="hola@pignatta.info"><svg class="mail-env" viewBox="0 0 58 58" aria-hidden="true"><rect class="tape-ring" x="1" y="10" width="56" height="38" rx="3"/><path class="tape-ring" d="M1 12 L29 32 L57 12"/></svg><span class="mail-txt">hola@pignatta.info</span></a></div>
       </div>
     </nav>
 
