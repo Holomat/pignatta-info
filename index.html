@@ -1259,7 +1259,8 @@
     #idxMusic .music-time { grid-column: 2; }
     #idxMusic .music-time { color: var(--text); }
     #idxMusic .music-transport .seq-btn { flex: none; padding: 0.13em 0; margin-left: -0.2em; border: 0; background: none; display: block; line-height: 0; }
-    #idxMusic .seq-vu { gap: round(calc(0.18em * var(--o, 1)), 1px); margin-left: round(calc(0.35em * var(--o, 1)), 1px); }
+    #idxMusic .seq-vu { gap: round(calc(0.18em * var(--o, 1)), 1px); margin-left: 0.5em; }   /* cintas → vúmetro = vúmetro → lista (simétrico) */
+    #idxMusic .music-main { gap: 0; }
     #idxMusic .vu-seg::before { width: round(calc(0.18em * var(--o, 1)), 1px); height: round(calc(0.18em * var(--o, 1)), 1px); }   /* px enteros: las dos barras se dibujan idénticas */
     #idxMusic .music-play svg { width: calc(0.93em * var(--o, 1)); height: calc(0.93em * var(--o, 1)); }
     #idxMusic .vu-bar { grid-template-rows: repeat(16, round(calc(0.205em * var(--o, 1)), 0.5px)); align-self: start; width: round(calc(0.35em * var(--o, 1)), 1px); }   /* 16 puntos casi pegados, del alto de las cintas */
