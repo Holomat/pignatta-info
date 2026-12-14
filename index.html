@@ -143,11 +143,11 @@
     .music[hidden] { display: none; }
     .music-main { display: flex; align-items: stretch; gap: 10px; max-width: 430px; margin: 0 auto 12px; }
     .tape-svg { display: block; flex: 1 1 0; min-width: 0; height: auto; }
-    .tape-ring { fill: none; stroke: var(--text); stroke-width: 1.3; }
-    .tape-hub  { fill: none; stroke: var(--text); stroke-width: 1.3; }
-    .tape-spoke { stroke: var(--text); stroke-width: 1.3; }
+    .tape-ring { fill: none; stroke: var(--text); stroke-width: 2.1; }
+    .tape-hub  { fill: none; stroke: var(--text); stroke-width: 2.1; }
+    .tape-spoke { stroke: var(--text); stroke-width: 2.1; }
     .tape-dot  { fill: var(--text); }
-    .tape-belt { stroke: var(--text); stroke-width: 1.3; }     /* cinta: línea recta en el baseline de los carretes */
+    .tape-belt { stroke: var(--text); stroke-width: 2.1; }     /* cinta: línea recta en el baseline de los carretes */
     .tape-tick { stroke: color-mix(in srgb, var(--text) 45%, transparent); stroke-width: 1.5; }
     .tape-tick.on { stroke: var(--accent); }
     .tape-time { fill: var(--text); font-family: var(--font); font-size: 13px; font-weight: 600; }   /* tipografía web, sin jerarquía */
@@ -352,7 +352,7 @@
     .mail-env { cursor: pointer; }
     .proj-folder { cursor: default; }
     /* isotipo de instagram a la altura de la tipografía, mismo trazo lineal */
-    .ig-ico { width: 0.95em; height: 0.95em; vertical-align: -0.17em;   /* la base del isotipo coincide con la del @ */ fill: none; stroke: currentColor; stroke-width: 2.1; }
+    .ig-ico { width: 0.95em; height: 0.95em; vertical-align: -0.17em;   /* la base del isotipo coincide con la del @ */ fill: none; stroke: currentColor; stroke-width: 2.7; }
     .ig-ico .ig-dot { fill: currentColor; stroke: none; }
     #idxProj .sys-row { grid-template-columns: auto auto auto; column-gap: 8px; justify-content: start; cursor: pointer; }   /* [●] fondo bajo los proyectos */
     #rowModo .modo-sel { display: none; }   /* sin flechas ni nombre: el punto solo prende/apaga la atmósfera */
@@ -1277,8 +1277,8 @@
     }
     @media (min-width: 1200px) {   /* separación entre bloques: contacto fijo; música corre 1 paso a la izquierda, proyectos 2 (el gap interno de cada bloque no cambia) */
       .grid { --sep: 1.25em; }
-      #idxMusic { margin-left: calc(var(--sep) * -1); }
-      #indexLinks .idx-group:nth-child(1) { margin-left: calc(var(--sep) * -2); }
+      #idxMusic { margin-left: calc(var(--sep) * -1); margin-right: var(--sep); }   /* se desplaza entero: mismo ancho, no invade al vecino */
+      #indexLinks .idx-group:nth-child(1) { margin-left: calc(var(--sep) * -2); margin-right: calc(var(--sep) * 2); }
     }
     @media (min-width: 1200px) and (max-width: 1399px) {   /* 5 columnas iguales también acá: objetos al 85% y medianil más corto */
       .grid { --o: 0.85; column-gap: 0.8em; }
