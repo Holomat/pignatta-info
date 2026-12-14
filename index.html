@@ -1275,6 +1275,11 @@
       #idxMusic   { grid-column: 4; }
       #idxContact { grid-column: 5; }
     }
+    @media (min-width: 1200px) {   /* separación entre bloques: contacto fijo; música corre 1 paso a la izquierda, proyectos 2 (el gap interno de cada bloque no cambia) */
+      .grid { --sep: 1.25em; }
+      #idxMusic { margin-left: calc(var(--sep) * -1); }
+      #indexLinks .idx-group:nth-child(1) { margin-left: calc(var(--sep) * -2); }
+    }
     @media (min-width: 1200px) and (max-width: 1399px) {   /* 5 columnas iguales también acá: objetos al 85% y medianil más corto */
       .grid { --o: 0.85; column-gap: 0.8em; }
     }
