@@ -143,6 +143,7 @@
     .music[hidden] { display: none; }
     .music-main { display: flex; align-items: stretch; gap: 10px; max-width: 430px; margin: 0 auto 12px; }
     .tape-svg { display: block; flex: 1 1 0; min-width: 0; height: auto; }
+    .tape-ring, .tape-hub, .tape-spoke, .tape-belt { stroke-linejoin: miter; stroke-linecap: square; }   /* trazo duro: esquinas vivas, puntas rectas */
     .tape-ring { fill: none; stroke: var(--text); stroke-width: 2.1; }
     .tape-hub  { fill: none; stroke: var(--text); stroke-width: 2.1; }
     .tape-spoke { stroke: var(--text); stroke-width: 2.1; }
@@ -1426,9 +1427,9 @@
   </section>
   <section class="menu-m" id="menuMovil" role="dialog" aria-modal="true" aria-label="menú" hidden>
     <nav class="mm-dots" id="menuDots" aria-label="secciones">
-      <button class="mm-dot" type="button" data-go="proyectos" aria-label="proyectos"><svg class="mm-ico" viewBox="0 0 66 58" aria-hidden="true"><path class="tape-ring" d="M1 11 Q1 6 6 6 H22 Q25 6 27 8.5 L29 11 H60 Q65 11 65 16 V47 Q65 52 60 52 H6 Q1 52 1 47 Z"/><line class="tape-ring" x1="1" y1="18" x2="65" y2="18"/></svg></button>
+      <button class="mm-dot" type="button" data-go="proyectos" aria-label="proyectos"><svg class="mm-ico" viewBox="0 0 66 58" aria-hidden="true"><path class="tape-ring" d="M1 6 H23 L28 11 H65 V52 H1 Z"/><line class="tape-ring" x1="1" y1="18" x2="65" y2="18"/></svg></button>
       <button class="mm-dot" type="button" data-go="musica" aria-label="música"><svg class="mm-ico" viewBox="0 0 114 58" aria-hidden="true"><circle class="tape-ring" cx="28" cy="28" r="27"/><circle class="tape-ring" cx="86" cy="28" r="27"/><circle class="tape-ring" cx="28" cy="28" r="6"/><circle class="tape-ring" cx="86" cy="28" r="6"/><line class="tape-ring" x1="28" y1="55" x2="86" y2="55"/></svg></button>
-      <button class="mm-dot" type="button" data-go="contacto" aria-label="contacto"><svg class="mm-ico" viewBox="0 0 66 58" aria-hidden="true"><rect class="tape-ring" x="1" y="6" width="64" height="46" rx="3"/><path class="tape-ring" d="M1 8 L33 31 L65 8"/></svg></button>
+      <button class="mm-dot" type="button" data-go="contacto" aria-label="contacto"><svg class="mm-ico" viewBox="0 0 66 58" aria-hidden="true"><rect class="tape-ring" x="1" y="6" width="64" height="46"/><path class="tape-ring" d="M1 8 L33 31 L65 8"/></svg></button>
       <button class="mm-dot" type="button" data-go="fondo" aria-label="fondo: atmósfera o claro/oscuro"><svg class="mm-ico mm-ico--sq" viewBox="0 0 58 58" aria-hidden="true"><circle class="tape-ring" cx="29" cy="29" r="27"/><path class="mm-fill" d="M29 2 A27 27 0 0 1 29 56 Z"/></svg></button>
     </nav>
   </section>
@@ -1447,8 +1448,8 @@
       <div class="idx-group" id="idxProj" role="group" aria-label="proyectos">
         <div class="contact-row">
           <svg class="mail-env proj-folder" viewBox="0 0 66 58" aria-hidden="true">
-            <g class="fold-closed"><path class="tape-ring" d="M1 11 Q1 6 6 6 H22 Q25 6 27 8.5 L29 11 H60 Q65 11 65 16 V47 Q65 52 60 52 H6 Q1 52 1 47 Z"/><line class="tape-ring" x1="1" y1="18" x2="65" y2="18"/></g>
-            <g class="fold-open"><path class="tape-ring" d="M6 52 Q1 52 1 47 V11 Q1 6 6 6 H22 Q25 6 27 8.5 L29 11 H54 Q59 11 59 16 V20"/><path class="tape-ring" d="M6 52 L10 24.5 Q10.7 20 15 20 H61 Q65.6 20 65 24.5 L62 47.5 Q61.4 52 56.5 52 Z"/></g>
+            <g class="fold-closed"><path class="tape-ring" d="M1 6 H23 L28 11 H65 V52 H1 Z"/><line class="tape-ring" x1="1" y1="18" x2="65" y2="18"/></g>
+            <g class="fold-open"><path class="tape-ring" d="M1 52 V6 H23 L28 11 H59 V20"/><path class="tape-ring" d="M1 52 L9 20 H65 L58 52 Z"/></g>
           </svg>
           <div class="contact-list">
             <div class="cv-item"><a class="cv-link" href="https://play.holomate.cc" target="_blank" rel="noopener">holomate play</a></div>
@@ -1472,7 +1473,7 @@
       </div>
       <div class="idx-group" id="idxContact" role="group" aria-label="contacto">
         <div class="contact-row">
-          <svg class="mail-env" viewBox="0 0 66 58" aria-hidden="true" onclick="document.getElementById('mailCopy').click()"><rect class="tape-ring" x="1" y="6" width="64" height="46" rx="3"/><path class="tape-ring" d="M1 8 L33 31 L65 8"/></svg>
+          <svg class="mail-env" viewBox="0 0 66 58" aria-hidden="true" onclick="document.getElementById('mailCopy').click()"><rect class="tape-ring" x="1" y="6" width="64" height="46"/><path class="tape-ring" d="M1 8 L33 31 L65 8"/></svg>
           <div class="contact-list">
             <div class="cv-item"><a class="cv-link" href="mailto:hola@pignatta.info" id="mailCopy" data-mail="hola@pignatta.info"><span class="mail-txt">hola@pignatta.info</span></a></div>
             <div class="cv-item"><a class="cv-link" href="https://instagram.com/efe_defede" target="_blank" rel="noopener" aria-label="instagram @efe_defede"><svg class="ig-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.6"/><circle class="ig-dot" cx="17.6" cy="6.4" r="1.2"/></svg> @efe_defede</a></div>
@@ -5217,7 +5218,10 @@ var INK = (function () {
              '" x2="' + (cx + Math.cos(ang) * (R * 0.78)).toFixed(1) + '" y2="' + (CY + Math.sin(ang) * (R * 0.78)).toFixed(1) + '"/>';
       }
       s += '</g>';
-      s += '<circle class="tape-hub" cx="' + cx + '" cy="' + CY + '" r="6"/><circle class="tape-dot" cx="' + cx + '" cy="' + CY + '" r="1.6"/>';
+      var hx = [];   // buje hexagonal (tuerca): gira con el carrete
+      for (var h = 0; h < 6; h++) { var ha = (h * 60) * Math.PI / 180; hx.push((cx + Math.cos(ha) * 6.5).toFixed(1) + ',' + (CY + Math.sin(ha) * 6.5).toFixed(1)); }
+      s = s.replace(/<\/g>$/, '<polygon class="tape-hub" points="' + hx.join(' ') + '"/></g>');
+      s += '<rect class="tape-dot" x="' + (cx - 1.5) + '" y="' + (CY - 1.5) + '" width="3" height="3"/>';
       return s;
     }
     function cdSVG() {
