@@ -1409,10 +1409,21 @@
     .holo { position: fixed; inset: 0; z-index: 1; opacity: 0; visibility: hidden; transition: opacity 0.9s ease, visibility 0s 0.9s; }
     html.holo-on .holo { opacity: 1; visibility: visible; transition: opacity 0.9s ease; }
     .holo__pieza { position: absolute; inset: 0; opacity: 0; }
+    .holo__pieza.is-off { visibility: hidden; }        /* varios modelos montados: el que no se ve queda quieto y no gasta */
     .holo__portada { position: absolute; max-width: none; pointer-events: none; }   /* render fijo: se ve al instante; la pieza viva lo reemplaza de un corte (con fundido queda un fantasma al girar) */
     .holo.is-ready .holo__portada { visibility: hidden; }
     .holo.is-ready .holo__pieza { opacity: 1; }
     .holo__pieza .holo-foto { width: 100%; height: 100%; object-fit: contain; }
+    /* flechas de modelo: a los lados de la pieza; en vertical, debajo, para no taparla */
+    .holo__flecha { position: absolute; top: 50%; width: 44px; height: 44px; margin-top: -22px; padding: 0; border: 0; background: none; color: var(--text); cursor: pointer; display: grid; place-items: center; touch-action: manipulation; }
+    .holo__flecha[hidden] { display: none; }
+    .holo__flecha svg { width: 11px; height: 20px; display: block; fill: none; stroke: currentColor; stroke-width: 1.5; transition: transform 0.2s ease; }
+    .holo__flecha--izq { left: max(calc(var(--edge) - 16px), calc(50% - 62vh)); }
+    .holo__flecha--der { right: max(calc(var(--edge) - 16px), calc(50% - 62vh)); }
+    .holo__flecha--izq:hover svg { transform: translateX(-3px); }
+    .holo__flecha--der:hover svg { transform: translateX(3px); }
+    .holo__flecha:focus-visible { outline: 1.5px solid currentColor; outline-offset: -4px; }
+    @media (orientation: portrait) { .holo__flecha { top: 76%; } }
     .holo__pie { position: absolute; left: var(--edge); bottom: calc(var(--edge) + env(safe-area-inset-bottom, 0px)); color: var(--text); pointer-events: none; }
     .holo__pie p { margin: 0; }
     .holo__pie a, .holo__pie button { pointer-events: auto; padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; text-decoration: none; cursor: pointer; }
@@ -1434,8 +1445,11 @@
   <section class="holo" id="holo" aria-label="holomate: controlador midi" inert>
     <img class="holo__portada" id="holoPortada" alt="" hidden>
     <div class="holo__pieza" id="holoPieza"></div>
+    <button class="holo__flecha holo__flecha--izq" type="button" data-paso="-1" aria-label="modelo previo" hidden><svg viewBox="0 0 11 20" aria-hidden="true"><path d="M10 1 1 10l9 9"/></svg></button>
+    <button class="holo__flecha holo__flecha--der" type="button" data-paso="1" aria-label="modelo siguiente" hidden><svg viewBox="0 0 11 20" aria-hidden="true"><path d="m1 1 9 9-9 9"/></svg></button>
     <div class="holo__pie">
       <p id="holoAyuda" role="status">cargando…</p>
+      <p id="holoVersion" role="status" hidden>4/4 · acrílico transparente</p>
       <p><a href="https://instagram.com/holomate_" target="_blank" rel="noopener">instagram</a> · <button type="button" id="holoCerrar">cerrar</button></p>
     </div>
   </section>
@@ -1613,7 +1627,7 @@ var INK = (function () {
             '.index .music-main, .index .music-transport, .index .case-ch, ' +
             '.index .seq-transport, .index .seq-row, .index .seq-vu, .stage-obj .carousel-meta, ' +
             '.case-reel .reel-nums, .case-reel .reel-nav, .case-reel .reel-caption, .case-reel .reel-text, .case-reel .reel-n, ' +
-            '.holo__pie p, .menu-page__head, .menu-page__title, .menu-page .cv-item, .menu-page .mm-bio, .menu-page .sys-row, .menu-page .idx-foot, .mm-dot';
+            '.holo__pie p, .holo__flecha, .menu-page__head, .menu-page__title, .menu-page .cv-item, .menu-page .mm-bio, .menu-page .sys-row, .menu-page .idx-foot, .mm-dot';
   function rgb(s) {
     var m = s && s.match(/^rgba?\(([^)]+)\)/);
     if (m) { var p = m[1].split(/[ ,\/]+/).filter(Boolean).map(Number); return { r: p[0], g: p[1], b: p[2] }; }
@@ -1702,7 +1716,7 @@ var INK = (function () {
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
     schedule();
   }
-  return { schedule: schedule, watch: watch };
+  return { schedule: schedule, watch: watch, stops: stops, rgb: rgb };
 })();
 
 (function () {
@@ -2696,12 +2710,12 @@ var INK = (function () {
       if (pedida) return;
       pedida = innerWidth >= innerHeight ? 'portada' : 'portada-m';
       portada.src = BASE + 'tex/' + pedida + '.webp'; portada.hidden = false; ubicar();
-      ['holomate', 'lib/three.module', 'lib/three.core', 'lib/OrbitControls', 'acrilico', 'config'].forEach(function (n) {
+      ['holomate', 'lib/three.module', 'lib/three.core', 'lib/OrbitControls', 'acrilico', 'config', 'isologo'].forEach(function (n) {
         var l = document.createElement('link'); l.rel = 'modulepreload'; l.href = BASE + n + '.js'; document.head.appendChild(l);
       });
       var s = matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 820 ? '-m' : '';   // misma condición que `movil` en holomate.js
       ['placa-frente' + s, 'placa-dorso' + s, 'uso-rayas' + s, 'uso-velo' + s, 'uso-polvo' + s, 'uso-metal', 'oclusion-placa', 'bitc', 'bitc-dorso', 'bitc-marcas'].forEach(function (n) {
-        var i = new Image(); i.crossOrigin = 'anonymous'; i.src = BASE + 'tex/' + n + '.webp';
+        fetch(BASE + 'tex/' + n + '.webp').catch(function () {});   // queda en la caché del navegador
       });
     }
     ['pointerover', 'focusin'].forEach(function (e) { document.getElementById('idxProj').addEventListener(e, precargar, { once: true, passive: true }); });
@@ -2712,9 +2726,75 @@ var INK = (function () {
       if (montada) return;
       ayuda.textContent = 'cargando…'; precargar();
       montada = Promise.all([import('./assets/holomate-3d/holomate.js'), pintada()]).then(function (r) {
-        var m = r[0], h = m.mount(pieza, { aire: aire(), config: { fondo: null, ambiente: 'atmosfera' } });
-        return h.listo.then(function () { sec.classList.add('is-ready'); ayuda.textContent = h.sinWebGL ? 'holomate: controlador midi' : 'arrastrá para girar, tocá los botones y la perilla'; ink(); });
+        return armar(r[0], ve);
+      }).then(function (h) {
+        h.activo = true; h3[ve] = h; sec.classList.add('is-ready'); ayuda.textContent = h.sinWebGL ? 'holomate: controlador midi' : AYUDA; if (!h.sinWebGL) { nombre.hidden = false; flechas.forEach(function (f) { f.hidden = false; }); adelantar(); } ink();
       }).catch(function (e) { console.error(e); pieza.textContent = ''; montada = null; ayuda.textContent = 'no se pudo cargar la pieza'; });
+    }
+    // MODELOS, en orden de proceso. Abre el último; los otros se montan la primera vez que se piden. El cambio es un corte y conserva el ángulo
+    var AYUDA = 'arrastrá para girar, tocá los botones y la perilla', nombre = document.getElementById('holoVersion'), flechas = [].slice.call(sec.querySelectorAll('.holo__flecha'));
+    var MODELOS = [['cassette', 'caja de cassette'], ['anterior', 'carcasa negra'], ['naranja', 'acrílico naranja'], [undefined, 'acrílico transparente']];
+    var h3 = [], panel = [null, null, null, pieza], ve = 3, cambiando = false;
+    function fondo() {   // el acrílico naranja tiñe el fondo del sitio: necesita saber cuál es
+      var h = h3[ve], st = window.INK && window.INK.stops(), liso = window.INK && window.INK.rgb(getComputedStyle(document.body).backgroundColor);
+      if (h && h.fijarFondo && (st || liso)) h.fijarFondo(st || [{ c: liso, p: 0 }]);
+    }
+    var mira = new MutationObserver(function () { fondo(); setTimeout(fondo, 500); });
+    [document.body].concat([].slice.call(document.querySelectorAll('.modo'))).forEach(function (l) { mira.observe(l, { attributes: true, attributeFilter: ['class'] }); });
+    // PREPARACIÓN: el modelo siguiente se arma por tramos mientras nadie toca nada; la flecha lo encuentra listo
+    var cargas = [], sentido = 1, apuro = 0, toque = 0, tocando = false;
+    var fino = matchMedia('(pointer: fine)').matches && !(navigator.connection && navigator.connection.saveData) && !(navigator.deviceMemory < 8);   // teléfono, ahorro de datos o poca memoria: no se adelanta
+    [['pointerdown', true], ['pointerup', false], ['pointercancel', false], ['wheel', false], ['keydown', false]].forEach(function (e) {
+      window.addEventListener(e[0], function () { tocando = e[1]; toque = performance.now(); }, { capture: true, passive: true });
+    });
+    function pausa() {
+      return new Promise(function (ok) {
+        (function ver() {
+          if (apuro) setTimeout(ok, 0);
+          else if (tocando || performance.now() - toque < 900 || !root.classList.contains('holo-on') || document.hidden) setTimeout(ver, 150);
+          else if (window.requestIdleCallback) requestIdleCallback(ok, { timeout: 500 }); else setTimeout(ok, 40);
+        })();
+      });
+    }
+    function armar(m, i) {
+      apuro++;                                         // lo están esperando: sin pausas largas
+      return montarEn(m, i).finally(function () { apuro--; });
+    }
+    function montarEn(m, i) {
+      return m.montar(panel[i], { modelo: MODELOS[i][0], aire: aire(), config: { fondo: null, ambiente: 'atmosfera' } }, pausa).then(function (h) {
+        return h.listo.then(function () { return h; }, function (e) { h.dispose(); throw e; });
+      });
+    }
+    function cargar(i) {
+      if (h3[i]) return Promise.resolve(h3[i]);
+      if (cargas[i]) return cargas[i];
+      if (!panel[i]) { panel[i] = document.createElement('div'); panel[i].className = 'holo__pieza is-off'; pieza.parentNode.insertBefore(panel[i], flechas[0]); }
+      return cargas[i] = import('./assets/holomate-3d/holomate.js').then(function (m) { return montarEn(m, i); }).then(function (h) { h3[i] = h; return h; }).finally(function () { cargas[i] = null; });
+    }
+    function adelantar() { if (fino) cargar(vecino(sentido)).then(podar, function () {}); }
+    function vecino(paso) { return (ve + paso + MODELOS.length) % MODELOS.length; }
+    var antes = 3;
+    function podar() {                                 // en memoria: el que se ve y sus vecinos; en teléfono, el que se ve y el que se acaba de dejar
+      h3.forEach(function (h, k) { if (h && k !== ve && k !== antes && (!fino || (k !== vecino(1) && k !== vecino(-1)))) { h.dispose(); h3[k] = null; } });
+    }
+    function mostrar(i) {
+      var deja = h3[ve]; antes = ve; h3[i].vista = deja.vista; ve = i; h3[i].activo = true; fondo();
+      requestAnimationFrame(function () { requestAnimationFrame(function () {
+        panel.forEach(function (d, k) { if (d) d.classList.toggle('is-off', k !== i); }); if (deja !== h3[i]) deja.activo = false;
+        nombre.textContent = i + 1 + '/' + MODELOS.length + ' · ' + MODELOS[i][1]; ayuda.textContent = AYUDA;
+        cambiando = false; podar(); adelantar(); ink();
+      }); });
+    }
+    flechas.forEach(function (f) {
+      f.addEventListener('click', function () { cambiar(+f.dataset.paso); });
+      f.addEventListener('pointerenter', function () { if (fino && !cambiando && h3[ve]) cargar(vecino(+f.dataset.paso)).then(podar, function () {}); });
+    });
+    function cambiar(paso) {
+      if (cambiando) return;
+      var i = vecino(paso); cambiando = true; sentido = paso;
+      if (h3[i]) return mostrar(i);
+      ayuda.textContent = 'cargando…'; ink(); apuro++;
+      cargar(i).then(function () { apuro--; mostrar(i); }, function (e) { apuro--; console.error(e); cambiando = false; ayuda.textContent = 'no se pudo cargar el modelo'; ink(); });
     }
     function ink() { if (window.INK) window.INK.schedule(); }
     function open() {
