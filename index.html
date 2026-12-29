@@ -1408,7 +1408,9 @@
        debajo de la barra. Se descarga recién al abrirla. JS: HOLO */
     .holo { position: fixed; inset: 0; z-index: 1; opacity: 0; visibility: hidden; transition: opacity 0.9s ease, visibility 0s 0.9s; }
     html.holo-on .holo { opacity: 1; visibility: visible; transition: opacity 0.9s ease; }
-    .holo__pieza { position: absolute; inset: 0; opacity: 0; transition: opacity 0.9s ease; }
+    .holo__pieza { position: absolute; inset: 0; opacity: 0; transition: opacity 0.45s ease; }
+    .holo__portada { position: absolute; max-width: none; pointer-events: none; transition: opacity 0.45s ease 0.3s; }   /* render fijo: se ve al instante y se funde con la pieza viva */
+    .holo.is-ready .holo__portada { opacity: 0; }
     .holo.is-ready .holo__pieza { opacity: 1; }
     .holo__pieza .holo-foto { width: 100%; height: 100%; object-fit: contain; }
     .holo__pie { position: absolute; left: var(--edge); bottom: calc(var(--edge) + env(safe-area-inset-bottom, 0px)); color: var(--text); pointer-events: none; }
@@ -1418,7 +1420,7 @@
     .holo-control:focus-visible { outline: 2px solid #161616; box-shadow: 0 0 0 2px #fff; }
     html.holo-on .grid, html.holo-on .site-head { pointer-events: none; }        /* se arrastra la pieza a través del hueco de la grilla */
     html.holo-on .intro, html.holo-on #indexLinks .idx-group { pointer-events: auto; }
-    @media (prefers-reduced-motion: reduce) { .holo, .holo__pieza { transition: none !important; } }
+    @media (prefers-reduced-motion: reduce) { .holo, .holo__pieza, .holo__portada { transition: none !important; } }
   </style>
   <script type="importmap">{ "imports": { "three": "./assets/holomate-3d/lib/three.module.js" } }</script>
 </head>
@@ -1430,6 +1432,7 @@
 
   <!-- holomate en 3D (se monta al abrir su fila). JS: HOLO -->
   <section class="holo" id="holo" aria-label="holomate: controlador midi" inert>
+    <img class="holo__portada" id="holoPortada" alt="" hidden>
     <div class="holo__pieza" id="holoPieza"></div>
     <div class="holo__pie">
       <p id="holoAyuda" role="status">cargando…</p>
@@ -2633,7 +2636,7 @@ var INK = (function () {
     var moved = null;
     function restore() { if (moved) { moved.home.insertBefore(moved.el, moved.next); moved = null; } }
     function showPage(which) {
-      HOLO.close(); restore(); body.textContent = ''; title.textContent = TITLE[which] || which;
+      HOLO.close(); if (which === 'proyectos') HOLO.precargar(); restore(); body.textContent = ''; title.textContent = TITLE[which] || which;
       var g = document.getElementById(GROUP[which]);
       if (g) { moved = { el: g, home: g.parentNode, next: g.nextSibling }; body.appendChild(g); }
       page.hidden = false; root.classList.add('menu-page');
@@ -2676,11 +2679,40 @@ var INK = (function () {
     var fila = document.getElementById('holoAbrir'), ayuda = document.getElementById('holoAyuda'), montada = null;
     var HASH = '#controlador';
     function hash(h) { try { history.replaceState(null, '', location.pathname + location.search + h); } catch (e) {} }
+    // PORTADA: render fijo con la cámara inicial; se ubica con la misma cuenta que medir() en holomate.js.
+    // Caja [x, y, ancho, alto] respecto del centro: la imprime propuestas/holomate-3d/herramientas/portada.py
+    var BASE = './assets/holomate-3d/', portada = document.getElementById('holoPortada'), pedida = null;
+    var PORTADA = { 'portada': [-57.083, -46.904, 109.875, 102.291], 'portada-m': [-56.979, -47.236, 110.146, 102.309] };
+    function aire() { return matchMedia('(min-width: 769px)').matches ? 1.14 : 1; }
+    function ubicar() {
+      if (!pedida || sec.classList.contains('is-ready')) return;
+      var W = innerWidth, H = sec.clientHeight, a = W / H, m = 18 / 85, tv = a >= 1 ? m / a : m, c = PORTADA[pedida];
+      var k = H / 2 / (tv * (Math.max(57 / tv, 60 / (tv * a)) * aire() + 20)), e = portada.style;
+      e.left = W / 2 + c[0] * k + 'px'; e.top = H / 2 + c[1] * k + 'px'; e.width = c[2] * k + 'px'; e.height = c[3] * k + 'px';
+    }
+    window.addEventListener('resize', ubicar);
+    // al acercarse a los proyectos se adelanta la descarga; quien no pasa por ahí no baja nada
+    function precargar() {
+      if (pedida) return;
+      pedida = innerWidth >= innerHeight ? 'portada' : 'portada-m';
+      portada.src = BASE + 'tex/' + pedida + '.webp'; portada.hidden = false; ubicar();
+      ['holomate', 'lib/three.module', 'lib/three.core', 'lib/OrbitControls', 'acrilico', 'config'].forEach(function (n) {
+        var l = document.createElement('link'); l.rel = 'modulepreload'; l.href = BASE + n + '.js'; document.head.appendChild(l);
+      });
+      var s = matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 820 ? '-m' : '';   // misma condición que `movil` en holomate.js
+      ['placa-frente' + s, 'placa-dorso' + s, 'uso-rayas' + s, 'uso-velo' + s, 'uso-polvo' + s, 'uso-metal', 'oclusion-placa', 'bitc', 'bitc-dorso', 'bitc-marcas'].forEach(function (n) {
+        var i = new Image(); i.crossOrigin = 'anonymous'; i.src = BASE + 'tex/' + n + '.webp';
+      });
+    }
+    ['pointerover', 'focusin'].forEach(function (e) { document.getElementById('idxProj').addEventListener(e, precargar, { once: true, passive: true }); });
+    function pintada() {   // la portada ya está en pantalla: recién ahí empieza el trabajo pesado
+      return portada.decode().catch(function () {}).then(function () { return new Promise(function (ok) { setTimeout(ok, 120); requestAnimationFrame(function () { requestAnimationFrame(ok); }); }); });
+    }
     function montar() {
       if (montada) return;
-      ayuda.textContent = 'cargando…';
-      montada = import('./assets/holomate-3d/holomate.js').then(function (m) {
-        var h = m.mount(pieza, { aire: matchMedia('(min-width: 769px)').matches ? 1.14 : 1, config: { fondo: null, ambiente: 'atmosfera' } });
+      ayuda.textContent = 'cargando…'; precargar();
+      montada = Promise.all([import('./assets/holomate-3d/holomate.js'), pintada()]).then(function (r) {
+        var m = r[0], h = m.mount(pieza, { aire: aire(), config: { fondo: null, ambiente: 'atmosfera' } });
         return h.listo.then(function () { sec.classList.add('is-ready'); ayuda.textContent = h.sinWebGL ? 'holomate: controlador midi' : 'arrastrá para girar, tocá los botones y la perilla'; ink(); });
       }).catch(function (e) { console.error(e); pieza.textContent = ''; montada = null; ayuda.textContent = 'no se pudo cargar la pieza'; });
     }
@@ -2705,7 +2737,7 @@ var INK = (function () {
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !root.classList.contains('menu-open') && !root.classList.contains('menu-page')) close(); });
     window.addEventListener('hashchange', function () { if (location.hash === HASH) open(); });
     if (location.hash === HASH) open();
-    return { open: open, close: close };
+    return { open: open, close: close, precargar: precargar };
   })();
 
   // ===== INFO ⇄ CRÉDITOS (escritorio): con un caso abierto, la info del sitio (destacado, colaboraciones, contacto, ©) se

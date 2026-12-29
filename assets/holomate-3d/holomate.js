@@ -303,7 +303,7 @@ function crearMateriales(cfg, tex, movil) {
       vec3 sp = totalSpecular/(1.+totalSpecular*.7);
       gl_FragColor = vec4(reflectedLight.indirectDiffuse*v + sp*${ext.toFixed(2)}*(gl_FrontFacing?1.:.4), clamp(v+Fr*.8, 0., 1.));` });
   const acrCanto = velo => {
-    const m = gastar(F({ color: 0xffffff, roughness: 0.1, ior: 1.49, ...mezcla }), { pars: TRAZO,
+    const m = gastar(F({ color: 0xffffff, roughness: 0.1, ior: 1.49, ...mezcla }), { u: { uTapa: { value: velo } }, pars: 'uniform float uTapa;\n' + TRAZO,
       normal: `float per = abs(normal.x)+vPos.x+vPos.y; { per = vPos.x+vPos.y; vec2 c = vec2(per*5.5, vPos.z*.4), e = vec2(per*1.3, vPos.z*.25), h = vec2(per*17., vPos.z*.8);   // estrías verticales del corte láser
         float dx = (ruido(c+dFdx(c))-ruido(c))*.0036*lejos(c)+(ruido(e+dFdx(e))-ruido(e))*.018+(ruido(h+dFdx(h))-ruido(h))*.0008*lejos(h), dy = (ruido(c+dFdy(c))-ruido(c))*.0036*lejos(c)+(ruido(e+dFdy(e))-ruido(e))*.018+(ruido(h+dFdy(h))-ruido(h))*.0008*lejos(h);
         normal = relieve(normal, dx*(.3+.7*uUso), dy*(.3+.7*uUso)); }`,
@@ -312,9 +312,11 @@ function crearMateriales(cfg, tex, movil) {
         vec3 sp = totalSpecular/(1.+totalSpecular*.55);
         vec4 q; if (gl_FrontFacing && bis < .6) {
           vec3 dr = normalize(refract(aObj(transformDirectionByInverseViewMatrix(-Va, viewMatrix)), aObj(transformDirectionByInverseViewMatrix(normal, viewMatrix)), .671)), ax = dFdx(vPos), ay = dFdy(vPos);
-          if (uSonda > .5) q = trazar(vPos, dr);                                  // quieta: suaviza la acumulación
-          else { q = vec4(0.); for (int i = 0; i < ${movil ? 2 : 4}; i++) { float f = float(i); vec4 t = trazar(vPos+ax*((f+.5)*${movil ? '.5' : '.25'}-.5)+ay*(fract(f*.5+.25)-.5+.125*(f-1.5)), dr); q += vec4(t.rgb*t.a, t.a); } q.rgb /= max(q.a, .001); q.a *= ${movil ? '.5' : '.25'}; }
-        } else { vec3 rr = refract(-Va, normal, .671); q = vec4(min(cielo(aObj(transformDirectionByInverseViewMatrix(normalize(rr), viewMatrix)), .35), vec3(.8)), ${velo.toFixed(3)}); }
+          // una sola llamada a trazar(): cada copia suma segundos de compilación. Quieta alcanza una muestra: suaviza la acumulación
+          int n = uSonda > .5 ? 1 : ${movil ? 2 : 4}; q = vec4(0.);
+          for (int i = 0; i < n; i++) { float f = float(i); vec3 o = n == 1 ? vec3(0.) : ax*((f+.5)*${movil ? '.5' : '.25'}-.5)+ay*(fract(f*.5+.25)-.5+.125*(f-1.5)); vec4 t = trazar(vPos+o, dr); q += vec4(t.rgb*t.a, t.a); }
+          q.rgb /= max(q.a, .001); q.a /= float(n);
+        } else { vec3 rr = refract(-Va, normal, .671); q = vec4(min(cielo(aObj(transformDirectionByInverseViewMatrix(normalize(rr), viewMatrix)), .35), vec3(.8)), uTapa); }
         q.a *= mix(1., .5, step(dot(vPos.xy, aObj(transformDirectionByInverseViewMatrix(normal, viewMatrix)).xy), 0.));   // paredes de la ventana: más tenues
         q.rgb *= vec3(.95,.968,.958);
         // filo: mellas y roce, blanquean el acrílico
@@ -486,7 +488,7 @@ export function mount(contenedor, opciones = {}) {
 
   const cargador = new T.TextureLoader(), suf = movil ? '-m' : '', texs = [];
   const repetir = t => { t.wrapS = t.wrapT = T.RepeatWrapping; return t; };
-  const promesas = [], tx = n => { let t; promesas.push(new Promise((ok, no) => { t = cargador.load(`${AQUI}tex/${n}.webp`, ok, undefined, () => no(new Error('No cargó ' + n))); })); t.anisotropy = renderer.capabilities.getMaxAnisotropy(); texs.push(t); return t; };
+  const promesas = [], tx = n => { let t; promesas.push(new Promise((ok, no) => { t = cargador.load(`${AQUI}tex/${n}.webp`, () => t.image.decode().then(ok, ok), undefined, () => no(new Error('No cargó ' + n))); })); t.anisotropy = renderer.capabilities.getMaxAnisotropy(); texs.push(t); return t; };
   const M = crearMateriales(cfg, { frente: tx('placa-frente' + suf), dorso: tx('placa-dorso' + suf), ao: tx('oclusion-placa'), bitc: tx('bitc'), bitcDorso: tx('bitc-dorso'), marcas: tx('bitc-marcas'), rayas: tx('uso-rayas' + suf), velo: tx('uso-velo' + suf), polvo: tx('uso-polvo' + suf), metal: repetir(tx('uso-metal')) }, movil);
   if (movil) [M.acrCara, M.acrInterna, M.acrCanto, M.acrCantoBase, M.acrCantoCav].forEach(m => { m.forceSinglePass = true; });
   const raiz = new T.Group(); raiz.rotation.x = -Math.PI / 2; escena.add(raiz); raiz.add(construir(cfg, M, partes));
@@ -657,7 +659,9 @@ export function mount(contenedor, opciones = {}) {
   oir(window, 'blur', () => origenes.forEach((s, i) => [...s].forEach(o => pulsar(i, false, o))));
   oir(lienzo, 'webglcontextrestored', invalidar);
   medir(); ambiente(); posar();
-  const promesa = Promise.all(promesas).then(() => renderer.compileAsync(escena, cam)).then(() => { if (!vivo) return; listo = true; invalidar(); });
+  // se compila en paralelo con la descarga y para el destino real (rtA): con otro destino, three rehace todo en el primer cuadro
+  renderer.setRenderTarget(rtA); promesas.push(renderer.compileAsync(escena, cam)); renderer.setRenderTarget(null);
+  const promesa = Promise.all(promesas).then(() => { if (!vivo) return; listo = true; dibujar(); invalidar(); });   // «listo» = primer cuadro ya dibujado
 
   return {
     listo: promesa, config: cfg, get valor() { return valor; }, fijarPerilla: fijar, pulsar: (i, on) => pulsar(i, on, 'api'), invalidar,
